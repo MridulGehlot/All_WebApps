@@ -1,0 +1,188 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta chraset='utf-8'>
+<title>HR Application</title>
+<script>
+selectedRow=null;
+function Employee()
+{
+this.employeeId=null;
+this.name=null;
+this.designation=null;
+this.dateOfBirth=null;
+this.gender=null;
+this.isIndian=null;
+this.basicSalary=null;
+this.panNumber=null;
+this.aadharNumber=null;
+}
+var employees=[];
+var employee=new Employee();
+employee.employeeId='A10001';
+employee.name='Amit ji';
+employee.designation='Manager';
+employee.dateOfBirth='27/04/1994';
+employee.gender='Male';
+employee.isIndian=true;
+employee.basicSalary=4500000;
+employee.panNumber='PAN123123';
+employee.aadharNumber='UID456456';
+employees[0]=employee;
+
+employee=new Employee();
+employee.employeeId='A10002';
+employee.name='Suresh Gupta';
+employee.designation='Manager';
+employee.dateOfBirth='17/11/2002';
+employee.gender='Male';
+employee.isIndian=true;
+employee.basicSalary=780000;
+employee.panNumber='PAN9998888';
+employee.aadharNumber='UID77777';
+employees[1]=employee;
+
+employee=new Employee();
+employee.employeeId='A10003';
+employee.name='Rajesh Gupta';
+employee.designation='Clerk';
+employee.dateOfBirth='21/09/2004';
+employee.gender='Male';
+employee.isIndian=false;
+employee.basicSalary=560500;
+employee.panNumber='PAN636363';
+employee.aadharNumber='UID55555';
+employees[2]=employee;
+
+function selectEmployee(row,id)
+{
+if(selectedRow==row) return;
+if(selectedRow!=null)
+{
+selectedRow.style.background='white';
+selectedRow.style.color='black';
+}
+selectedRow=row;
+row.style.background='#7c7b7b';
+row.style.color='white';
+var i;
+for(i=0;i<employees.length;i++)
+{
+if(employees[i].employeeId==id) break;
+}
+var emp=employees[i];
+document.getElementById('detailsPanel_EmployeeID').innerHTML=emp.employeeId;
+document.getElementById('detailsPanel_Name').innerHTML=emp.name;
+document.getElementById('detailsPanel_Designation').innerHTML=emp.designation;
+document.getElementById('detailsPanel_DateOfBirth').innerHTML=emp.dateOfBirth;
+document.getElementById('detailsPanel_Gender').innerHTML=emp.gender;
+
+if(emp.isIndian==true)document.getElementById('detailsPanel_IsIndian').innerHTML='Yes';
+else document.getElementById('detailsPanel_IsIndian').innerHTML='No';
+
+document.getElementById('detailsPanel_BasicSalary').innerHTML=emp.basicSalary;
+document.getElementById('detailsPanel_PANNumber').innerHTML=emp.panNumber;
+document.getElementById('detailsPanel_AadharNumber').innerHTML=emp.aadharNumber;
+}
+</script>
+</head>
+<body>
+<!-- Main Container Starts Here -->
+<div style='widht:90vw;height:auto;border:1px solid black'>
+<!-- Header Start-->
+<div style='margin:5px;widht:90vw;height:auto;border:1px solid black'>
+<a href='/styleone/index.html'><img src='/styleone/images/logo.png' style='float:left;height:90px'></a>
+<div style='margin-top:20px;margin-bottom:20px;margin-left:20px;font-size:20pt;'>
+<h3>MG Companies</h3>
+</div>
+</div> <!-- Header End-->
+<!-- Container Section Starts Here -->
+<div style='border:1px solid white;width:98vw;height:auto;margin:5px;'>
+<!-- Left Panel Start -->
+<div style='border:1px solid black;float:left;height:60vh;margin:5px;padding:5px;'>
+<a href='/styleone/designationsView'>Designation</a><br>
+<b>Employee</b><br>
+<a href='/styleone/index.html'>Home</a>
+</div>
+<!-- Left Panel End -->
+<!-- Right Panel Start -->
+<div style='border:1px solid black;height:60vh;margin-left:105px;margin-right:5px;margin-top:5px;margin-bottom:5px;padding:5px;'>
+<h1>Employees</h1>
+
+<div style='border:1px solid black;height:25vh;margin-left:5px;margin-right:5px;margin-top:2px;margin-bottom:5px;padding:5px;overflow:scroll;'>
+<table border='1' style='width:50vw;'>
+<tr>
+<td colspan='6' style='text-align:right;'><a href='/styleone/getEmployeeAddForm'>Add New Employee</a></td>
+</tr>
+<tr>
+<th>S.No.</th>
+<th>Id.</th>
+<th>Name</th>
+<th>Designation</th>
+<th>Edit</th>
+<th>Delete</th>
+</tr>
+<tr style='cursor:pointer' onclick='selectEmployee(this,"A10001")'>
+<td style='text-align:right;'>1</td>
+<td>A10001</td>
+<td>Amit ji</td>
+<td>Manager</td>
+<td style='text-align:center;'><a href='/styleone/editEmployee?employeeId=A10001'>Edit</a></td>
+<td style='text-align:center;'><a href='/styleone/confirmDeleteEmployee?employeeId=A10001'>Delete</a></td>
+</tr>
+<tr style='cursor:pointer' onclick='selectEmployee(this,"A10002")'>
+<td style='text-align:right;'>2</td>
+<td>A10002</td>
+<td>Suresh Gupta</td>
+<td>Sweeper</td>
+<td style='text-align:center;'><a href='/styleone/editEmployee?employeeId=A10002'>Edit</a></td>
+<td style='text-align:center;'><a href='/styleone/confirmDeleteEmployee?employeeId=A10002'>Delete</a></td>
+</tr>
+<tr style='cursor:pointer' onclick='selectEmployee(this,"A10003")'>
+<td style='text-align:right;'>3</td>
+<td>A10003</td>
+<td>Rajesh Gupta</td>
+<td>Clerk</td>
+<td style='text-align:center;'><a href='/styleone/editEmployee?employeeId=A10003'>Edit</a></td>
+<td style='text-align:center;'><a href='/styleone/confirmDeleteEmployee?employeeId=A10003'>Delete</a></td>
+</tr>
+</table>
+</div>
+<div style='border:1px solid Black;height:auto;width:auto;margin-top:5px;margin-left:5px;margin-right:5px;margin-bottom:5px;'>
+
+<!--Commented Details
+<label style='background-color:#7c7b7b;color:white;margin-left:5px;margin-top:5px;padding:10px;display:inline-block;'>Details</label>
+Ends Here-->
+
+<h2 style='background-color:#7c7b7b;color:white;margin-left:5px;margin-top:5px;padding:5px;display:inline-block;'>Details</h2>
+
+<table style='width:100%'>
+<tr>
+<td>Employee ID : <span id='detailsPanel_EmployeeID'></span></td>
+<td>Name : <span id='detailsPanel_Name'></span></td>
+<td>Designation : <span id='detailsPanel_Designation'></span></td>
+</tr>
+<tr>
+<td>Date Of Birth : <span id='detailsPanel_DateOfBirth'></span></td>
+<td>Gender : <span id='detailsPanel_Gender'></span></td>
+<td>Is Indian : <span id='detailsPanel_IsIndian'></span></td>
+</tr>
+<tr>
+<td>Basic Salary : <span id='detailsPanel_BasicSalary'></span></td>
+<td>PAN Number : <span id='detailsPanel_PANNumber'></span></td>
+<td>Aadhar Number : <span id='detailsPanel_AadharNumber'></span></td>
+</tr>
+</table>
+</div>
+</div>
+<!-- Right Panel End -->
+</div> <!-- Container Ends Here -->
+<!-- Footer Starts Here -->
+<div style='border:1px solid black;margin:5px;height:auto;'>
+<center>
+<h3>&copy MGCompanies 2025</h3>
+</center>
+</div> <!-- Footer Ends Here -->
+</div> <!-- Main Container ends Here -->
+</body>
+</html>

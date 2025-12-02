@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dream Travel - Explore the World</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Discover Your Next Adventure</h1>
+      <p>Book flights, hotels & guided tours with ease.</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Search destination...">
+        <button>Search</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trending Packages -->
+  <section class="packages">
+    <h2>Trending Holiday Packages</h2>
+    <div class="cards">
+      <div class="card">🏖️ Bali Getaway - 5 Nights</div>
+      <div class="card">🗼 Paris & Rome Tour</div>
+      <div class="card">⛰️ Himalayan Adventure</div>
+    </div>
+  </section>
+
+  <!-- Seasonal Offers -->
+  <section class="offers">
+    <h2>Special Seasonal Offers</h2>
+    <p>Save up to 30% on selected destinations this season!</p>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h2>What Our Travelers Say</h2>
+    <blockquote>"Best travel experience ever! Everything was perfectly organized."</blockquote>
+    <cite>- Riya Sharma</cite>
+  </section>
+
+  <!-- Trust Section -->
+  <section class="trust">
+    <h2>Why Travel With Us?</h2>
+    <p>✔️ Verified Partners | 🛡️ Secure Payments | 🌍 Global Support</p>
+  </section>
+
+  <!-- Weather Widget -->
+  <div id="weatherWidget" class="weather-widget">
+    <h3 id="city">Loading...</h3>
+    <p id="temp"></p>
+    <p id="condition"></p>
+  </div>
+
+  <!-- Spin The Wheel -->
+  <section class="spin-section">
+    <h2>🎡 Win a Travel Discount!</h2>
+    <div class="wheel-container">
+      <div class="wheel" id="wheel">
+        <div class="segment">10% OFF</div>
+        <div class="segment">5% OFF</div>
+        <div class="segment">20% OFF</div>
+        <div class="segment">No Luck</div>
+        <div class="segment">15% OFF</div>
+        <div class="segment">Try Again</div>
+      </div>
+      <button id="spinBtn">Spin Now</button>
+      <p id="result"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Dream Travel | All Rights Reserved</p>
+  </footer>
+
+  <script src="weather.js"></script>
+  <script src="wheel.js"></script>
+</body>
+</html>

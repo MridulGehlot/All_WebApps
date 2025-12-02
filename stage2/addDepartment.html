@@ -1,0 +1,31 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>Stage2</title>
+<script src='js/departments.js'></script>
+<script src='js/jquery.js'></script>
+<script>
+$(()=>{
+$("#myForm").submit(function(event){
+event.preventDefault();
+let title=$("#title").val();
+department=new Department(title);
+departmentService=new DepartmentService();
+departmentService.addDepartment(department).then(function(result){
+alert("Done");
+},function(error){alert("Cannot Add");});
+});
+
+});
+</script>
+</head>
+<body>
+<div>
+<form id='myForm'>
+<label>Enter Name Of Department : </label><input type="text" id='title'>
+<button>Submit</button>
+</form>
+</div>
+</body>
+</html>

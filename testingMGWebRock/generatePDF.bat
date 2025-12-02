@@ -1,0 +1,1 @@
+java -classpath d:\tomcat9\webapps\testingMGWebRock\WEB-INF\classes;d:\tomcat9\webapps\testingMGWebRock\WEB-INF\lib\mgwebrock.jar;d:\itext\itextpdf-5.5.13.4.jar;. com.mg.webrock.ServicesDoc d:\tomcat9\webapps\testingMGWebRock\WEB-INF\classes

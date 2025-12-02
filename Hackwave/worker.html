@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find the Best Worker</title>
+  <style>
+    :root{
+      --primary:#1e3a8a;
+      --primary-light:#3b82f6;
+      --primary-dark:#1e40af;
+      --border:#e2e8f0;
+      --text-dark:#0f172a;
+      --text:#1e293b;
+      --muted:#64748b;
+      --bg:#eef2ff;
+      --panel:#ffffff;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+      background:linear-gradient(135deg,#eef2ff,#dbeafe);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* NAVBAR */
+    header{
+      position:sticky;top:0;z-index:10;
+      background:var(--panel);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 28px;
+      box-shadow:0 2px 10px rgba(0,0,0,.06);
+    }
+    .brand{
+      font-weight:800;font-size:22px;color:var(--primary);
+      letter-spacing:.3px;
+    }
+    .cta{
+      padding:10px 18px;border:none;border-radius:10px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-light));
+      color:#fff;font-weight:700;cursor:pointer;
+      transition:.25s;
+    }
+    .cta:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.28);}
+
+    /* LAYOUT */
+    .layout{flex:1;display:flex;gap:22px;padding:22px;max-width:1200px;margin:0 auto;width:100%;}
+    aside{
+      width:280px;flex:0 0 280px;background:var(--panel);
+      border:1px solid var(--border);border-radius:14px;padding:18px;
+      box-shadow:0 6px 16px rgba(0,0,0,.06);height:fit-content;
+    }
+    .section-title{margin:6px 0 12px;font-size:15px;color:var(--primary);font-weight:800}
+    .check{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--text)}
+    input[type="checkbox"]{accent-color:var(--primary-light)}
+    .sort-row{margin-top:14px;display:grid;gap:8px}
+    .select, .search{
+      width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;
+      outline:none;font-size:14px;background:#fafbff;
+    }
+    .search{padding-left:36px;background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>') no-repeat 10px center}
+
+    /* MAIN */
+    main{flex:1}
+    .stats{
+      display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:16px;margin-bottom:18px;
+    }
+    .stat{
+      background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;
+      box-shadow:0 6px 16px rgba(0,0,0,.05);
+      display:flex;align-items:center;gap:12px;
+    }
+    .stat .icon{font-size:22px}
+    .stat .label{font-size:12px;color:var(--muted)}
+    .stat .value{font-size:20px;font-weight:800;color:var(--primary)}
+    .heading{
+      display:flex;align-items:center;justify-content:space-between;margin:10px 2px 16px;
+    }
+    .heading h2{margin:0;color:var(--primary);font-size:20px}
+    .worker-list{
+      display:grid;gap:16px;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    }
+    .worker{
+      background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;
+      box-shadow:0 6px 16px rgba(0,0,0,.05);
+      transition:.25s;display:flex;flex-direction:column;gap:8px;
+    }
+    .worker:hover{transform:translateY(-4px);box-shadow:0 12px 22px rgba(0,0,0,.12)}
+    .top-row{display:flex;align-items:center;justify-content:space-between}
+    .name{font-weight:800;color:var(--text-dark);font-size:16px}
+    .badge{
+      background:var(--primary-light);color:#fff;font-weight:800;border-radius:999px;padding:6px 10px;font-size:12px;
+      display:flex;align-items:center;gap:6px;
+    }
+    .meta{font-size:13px;color:var(--muted)}
+    .meta span{display:inline-flex;align-items:center;gap:6px;margin-right:10px}
+
+    /* MODAL */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000}
+    .modal.show{display:flex}
+    .modal-card{
+      width:min(92vw,430px);background:var(--panel);border-radius:16px;border:1px solid var(--border);
+      box-shadow:0 16px 40px rgba(0,0,0,.35);padding:20px;animation:pop .25s ease;
+    }
+    @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+    .modal h3{margin:0 0 12px;color:var(--primary)}
+    .row{margin-bottom:12px}
+    .label{display:block;font-size:13px;color:var(--text);font-weight:700;margin-bottom:6px}
+    .input, .select2{
+      width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;outline:none;font-size:14px;
+    }
+    .actions{display:flex;gap:10px;margin-top:6px}
+    .btn{
+      flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);cursor:pointer;font-weight:800
+    }
+    .btn.primary{border:none;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff}
+    .btn.secondary{background:#fff}
+    .hint{font-size:12px;color:var(--muted);margin-top:4px}
+
+    /* RESPONSIVE */
+    @media (max-width: 960px){
+      .layout{flex-direction:column}
+      aside{width:100%;flex:auto;order:2}
+      main{order:1}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 520px){
+      header{padding:14px 16px}
+      .layout{padding:14px}
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="brand">Find the Best Worker</div>
+    <button class="cta" id="openModalBtn">Find Job</button>
+  </header>
+
+  <!-- PAGE -->
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="section-title">Search</div>
+      <input id="searchInput" class="search" type="text" placeholder="Search by name or role" />
+
+      <div class="section-title">Filter by Role</div>
+      <label class="check"><input type="checkbox" class="role-filter" value="Electrician" checked> Electrician</label>
+      <label class="check"><input type="checkbox" class="role-filter" value="Plumber" checked> Plumber</label>
+      <label class="check"><input type="checkbox" class="role-filter" value="Carpenter" checked> Carpenter</label>
+      <label class="check"><input type="checkbox" class="role-filter" value="Painter" checked> Painter</label>
+      <label class="check"><input type="checkbox" class="role-filter" value="Cleaner" checked> Cleaner</label>
+
+      <div class="section-title" style="margin-top:12px">Sort</div>
+      <div class="sort-row">
+        <select id="sortSelect" class="select">
+          <option value="ratingDesc">Rating: High → Low</option>
+          <option value="ratingAsc">Rating: Low → High</option>
+          <option value="nameAsc">Name: A → Z</option>
+          <option value="nameDesc">Name: Z → A</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat"><div class="icon">🧑‍🔧</div><div><div class="label">Total Workers</div><div class="value" id="statTotal">0</div></div></div>
+        <div class="stat"><div class="icon">⭐</div><div><div class="label">Top Rated (≥4)</div><div class="value" id="statTop">0</div></div></div>
+        <div class="stat"><div class="icon">🛠️</div><div><div class="label">Roles Covered</div><div class="value" id="statRoles">0</div></div></div>
+        <div class="stat"><div class="icon">🏙️</div><div><div class="label">Cities Mentioned</div><div class="value" id="statCities">0</div></div></div>
+      </div>
+
+      <div class="heading">
+        <h2>Available Workers</h2>
+      </div>
+
+      <div id="workerList" class="worker-list"></div>
+    </main>
+  </div>
+
+  <!-- MODAL (Find Job / Register as Worker) -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Register as Worker</h3>
+      <form id="workerForm">
+        <div class="row">
+          <label class="label" for="name">Full Name</label>
+          <input id="name" class="input" type="text" required />
+        </div>
+        <div class="row">
+          <label class="label" for="phone">Phone Number</label>
+          <input id="phone" class="input" type="tel" pattern="[0-9]{10}" placeholder="10-digit number" required />
+          <div class="hint">We don’t share your number publicly.</div>
+        </div>
+        <div class="row">
+          <label class="label" for="role">Work Type</label>
+          <select id="role" class="select2" required>
+            <option value="Electrician">Electrician</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Carpenter">Carpenter</option>
+            <option value="Painter">Painter</option>
+            <option value="Cleaner">Cleaner</option>
+          </select>
+        </div>
+        <div class="row">
+          <label class="label" for="city">City / Area</label>
+          <input id="city" class="input" type="text" placeholder="e.g., Bhopal" />
+        </div>
+        <div class="row">
+          <label class="label" for="rating">Initial Rating (1–5)</label>
+          <input id="rating" class="input" type="number" min="1" max="5" value="3" required />
+        </div>
+        <div class="actions">
+          <button type="button" class="btn secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn primary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Data & Persistence ---------- */
+    const STORAGE_KEY = "vm_workers_v1";
+
+    const seedWorkers = [
+      { id: crypto.randomUUID(), name:"Ramesh Kumar", phone:"9876543210", role:"Electrician", city:"Bhopal", rating:5 },
+      { id: crypto.randomUUID(), name:"Sunita Sharma", phone:"9123456780", role:"Plumber", city:"Indore", rating:4 },
+      { id: crypto.randomUUID(), name:"Harish", phone:"9691881619", role:"Plumber", city:"Gwalior", rating:3 },
+      { id: crypto.randomUUID(), name:"Anita Verma", phone:"9823456712", role:"Cleaner", city:"Ujjain", rating:4 },
+      { id: crypto.randomUUID(), name:"Imran Ali", phone:"9012345678", role:"Carpenter", city:"Bhopal", rating:5 },
+      { id: crypto.randomUUID(), name:"Pooja Singh", phone:"9345612780", role:"Painter", city:"Indore", rating:4 }
+    ];
+
+    function loadWorkers(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw){ localStorage.setItem(STORAGE_KEY, JSON.stringify(seedWorkers)); return seedWorkers; }
+      try{ return JSON.parse(raw); }catch{ return [...seedWorkers]; }
+    }
+    function saveWorkers(list){ localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+
+    let workers = loadWorkers();
+
+    /* ---------- DOM ---------- */
+    const workerListEl = document.getElementById("workerList");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const roleChecks = Array.from(document.querySelectorAll(".role-filter"));
+
+    const statTotal = document.getElementById("statTotal");
+    const statTop = document.getElementById("statTop");
+    const statRoles = document.getElementById("statRoles");
+    const statCities = document.getElementById("statCities");
+
+    // Modal
+    const modal = document.getElementById("modal");
+    const openModalBtn = document.getElementById("openModalBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const form = document.getElementById("workerForm");
+
+    /* ---------- Helpers ---------- */
+    function sortWorkers(list, mode){
+      const arr = [...list];
+      const byName = (a,b)=>a.name.localeCompare(b.name);
+      if(mode==="ratingDesc") arr.sort((a,b)=>b.rating-a.rating || byName(a,b));
+      else if(mode==="ratingAsc") arr.sort((a,b)=>a.rating-b.rating || byName(a,b));
+      else if(mode==="nameAsc") arr.sort(byName);
+      else if(mode==="nameDesc") arr.sort((a,b)=>b.name.localeCompare(a.name));
+      return arr;
+    }
+
+    function getActiveRoles(){
+      return roleChecks.filter(c=>c.checked).map(c=>c.value);
+    }
+
+    function filterSearch(list){
+      const q = searchInput.value.trim().toLowerCase();
+      const roles = getActiveRoles();
+      return list.filter(w =>
+        roles.includes(w.role) &&
+        (
+          w.name.toLowerCase().includes(q) ||
+          w.role.toLowerCase().includes(q) ||
+          (w.city||"").toLowerCase().includes(q)
+        )
+      );
+    }
+
+    function updateStats(list){
+      statTotal.textContent = list.length;
+      statTop.textContent = list.filter(w=>w.rating>=4).length;
+      statRoles.textContent = new Set(list.map(w=>w.role)).size;
+      statCities.textContent = new Set(list.map(w=>w.city?.trim()).filter(Boolean)).size;
+    }
+
+    function render(){
+      const filtered = filterSearch(workers);
+      const sorted = sortWorkers(filtered, sortSelect.value);
+
+      workerListEl.innerHTML = "";
+      for(const w of sorted){
+        const card = document.createElement("div");
+        card.className = "worker";
+        card.innerHTML = `
+          <div class="top-row">
+            <div class="name">${escapeHtml(w.name)}</div>
+            <div class="badge">⭐ ${w.rating}</div>
+          </div>
+          <div class="meta">
+            <span>📞 ${escapeHtml(w.phone)}</span>
+            <span>🛠️ ${escapeHtml(w.role)}</span>
+            ${w.city ? `<span>📍 ${escapeHtml(w.city)}</span>` : ""}
+          </div>
+        `;
+        workerListEl.appendChild(card);
+      }
+      updateStats(workers);
+    }
+
+    function escapeHtml(str=""){ return String(str).replace(/[&<>"']/g, s=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[s])); }
+
+    /* ---------- Events ---------- */
+    searchInput.addEventListener("input", render);
+    sortSelect.addEventListener("change", render);
+    roleChecks.forEach(ch=>ch.addEventListener("change", render));
+
+    // Modal open/close
+    openModalBtn.addEventListener("click", ()=>{ modal.classList.add("show"); modal.setAttribute("aria-hidden","false"); document.getElementById("name").focus(); });
+    cancelBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e)=>{ if(e.target===modal) closeModal(); });
+    window.addEventListener("keydown", (e)=>{ if(e.key==="Escape") closeModal(); });
+    function closeModal(){ modal.classList.remove("show"); modal.setAttribute("aria-hidden","true"); form.reset(); document.getElementById("rating").value=3; }
+
+    // Form submit: add worker
+    form.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const role = document.getElementById("role").value;
+      const city = document.getElementById("city").value.trim();
+      const rating = Math.max(1, Math.min(5, Number(document.getElementById("rating").value)||3));
+
+      if(!name || !phone){ alert("Please enter name and phone."); return; }
+
+      workers.push({ id: crypto.randomUUID(), name, phone, role, city, rating });
+      saveWorkers(workers);
+      closeModal();
+      render();
+    });
+
+    /* ---------- Init ---------- */
+    render();
+  </script>
+</body>
+</html>

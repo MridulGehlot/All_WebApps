@@ -1,0 +1,41 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<style>
+.xyz
+{
+margin-top:200px;
+margin-left:200px;
+}
+</style>
+<script>
+$(()=>{
+$("#button1").click(function(){
+//$("#d1").animate({"margin-left":"0px","margin-top":"0px"},{"duration":"fast"});
+//$("#d1").animate({"margin-left":"0px","margin-top":"0px"},5000);
+//$("#d1").animate({"margin-left":"0px","margin-top":"0px"},"slow");
+//$("#d1").animate({"margin-left":"0px"},"fast").animate({"margin-top":"0px"},"slow");
+$("#d1").animate({"margin-left":"0px"},"fast").animate({"margin-top":"0px"},{"duration":"slow","queue":true}).queue(function(xx){
+alert('great');
+xx();
+}).hide(5000);
+
+});
+});
+</script>
+</head>
+<body>
+<div id='d1' class='xyz'>
+Ujjain is city of gods<br>
+Ujjain is city of gods<br>
+Ujjain is city of gods<br>
+Ujjain is city of gods<br>
+Ujjain is city of gods<br>
+Ujjain is city of gods<br>
+</div>
+<button id='button1'>Click Me</button>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>MGMVC Timer Based</title>
+<script>
+//Amit Library Creator
+var mgmvc={
+"model":null,
+"elems":[],
+"startup":function(){
+var allTags=document.getElementsByTagName("*");
+for(var i=0;i<allTags.length;i++)
+{
+if(allTags[i].hasAttribute("mgmvc-attribute"))
+{
+(function(){
+var element=allTags[i];
+var name=element.getAttribute("mgmvc-attribute");
+var bindTo=element.getAttribute("mgmvc-bindTo");
+mgmvc.elems.push({
+"name":name,
+"tag":element
+});
+if(mgmvc.model[name]!==undefined)
+{
+if(element.type==="radio") 
+{
+if(mgmvc.model[name]==element.value) element.checked=true;
+else element.checked=false;
+}
+else if(element.type==="selectedOptions")
+{
+for(let opt of element.options)
+{
+opt.selected=mgmvc.model[name].includes(opt.value);
+}
+}
+else if(element.type==="checkbox")
+{
+if(mgmvc.model[name]) element.checked=true;
+else element.checked=false;
+}
+else element.value=mgmvc.model[name];
+
+element.addEventListener("input",function(){
+if(this.type==="radio") 
+{
+mgmvc.model[name]=this.value;
+}
+else if(element.type==="selectedOptions")
+{
+mgmvc.model[name]=this.value;
+}
+else if(element.type==="checkbox")
+{
+mgmvc.model[name]=this.checked;
+}
+else if(bindTo && (bindTo.startsWith("selection") || bindTo.startsWith("scroll")))
+{
+mgmvc.model[name]=element[bindTo];
+}
+else mgmvc.model[name]=this.value;
+});
+
+
+// **--- Add the event listener for cursor tracking here ---**
+if (element.tagName === "TEXTAREA" && name === "cursor") {
+    const trackCursor = () => {
+        mgmvc.model[name] = element.selectionStart;
+    };
+    element.addEventListener("keyup", trackCursor);
+    element.addEventListener("mouseup", trackCursor);
+    element.addEventListener("focus", trackCursor);
+}
+
+}//if unbdefined ends
+})(); //IIFE
+}//if tag is present
+}//for loop ends here
+}//function ends
+};
+//Timer
+/*
+setInterval(function(){
+for(var i=0;i<mgmvc.elems.length;i++)
+{
+console.log("i");
+var data=mgmvc.elems[i];
+var element=data.tag;
+var name=data.name;
+//commented
+if(mgmvc.model[name]!=element.value)
+{
+element.value=mgmvc.model[name];
+}
+//commented
+somefunc(element);
+}
+},1000);
+*/
+function somefunc(element)
+{
+var name=element.getAttribute("mgmvc-attribute");
+var bindTo=element.getAttribute("mgmvc-bindTo");
+if(mgmvc.model[name]!==undefined)
+{
+if(element.type==="radio") 
+{
+if(mgmvc.model[name]==element.value) element.checked=true;
+else element.checked=false;
+}
+else if(element.type==="selectedOptions")
+{
+for(let opt of element.options)
+{
+opt.selected=mgmvc.model[name].includes(opt.value);
+}
+}
+else if(element.type==="checkbox")
+{
+if(mgmvc.model[name]) element.checked=true;
+else element.checked=false;
+}
+else element.value=mgmvc.model[name];
+}
+}
+</script>
+<script>
+//Bobby Library User
+var ds={
+"num":0,
+"gender":'',
+"city":-1,
+"isIndian":false,
+"content":"This is text area",
+"cursor":0
+};
+window.addEventListener("load",function(){
+mgmvc.model=ds;
+mgmvc.startup();
+});
+function fact()
+{
+var gender=ds.gender;
+var city=ds.city;
+var indian=ds.isIndian;
+var content=ds.content;
+console.log("Details");
+console.log("Gender - "+gender);
+console.log("city code = "+city);
+console.log("Indian - "+indian);
+console.log("Content - "+content);
+ds.gender="";
+ds.city=-1;
+ds.isIndian=false;
+ds.content="submitted";
+}
+setInterval(function(){
+document.getElementById("location").innerHTML=ds.cursor;
+},300);
+</script>
+</head>
+<body>
+<div style="border:1px groove green;width:450px;padding:10px">
+Gender : <input type='radio' name='gender' id='ml' value='M' mgmvc-attribute="gender">Male 
+&nbsp;&nbsp;&nbsp;  <input type='radio' name='gender' id='fl' value='F' mgmvc-attribute="gender">Female
+
+<br><br>
+<select mgmvc-attribute="city">
+<option value='-1'>Select City</option>
+<option value='1'>Ujjain</option>
+<option value='2'>Dewas</option>
+<option value='3'>Indore</option>
+</select>
+
+<br><br>
+Are You Indian? <input type='checkbox' name='isIndian' mgmvc-attribute="isIndian">
+
+<br><br>
+<textarea mgmvc-attribute="content"></textarea>
+
+<br><br>
+<textarea mgmvc-attribute="cursor" mgmvc-bindTo=""></textarea>
+<br><span id='location'></span>
+
+<br><br><button onclick='fact()'>Submit</button>
+</div>
+</body>
+</html>

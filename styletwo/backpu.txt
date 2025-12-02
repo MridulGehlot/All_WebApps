@@ -1,0 +1,8 @@
+<mg:Designations>
+<tr>
+<td style='text-align:right;'>${serialNumber}</td>
+<td>${designationBean.title}</td>
+<td style='text-align:center;'><a href='/styletwo/editDesignation?code=${designationBean.code}'>Edit</a></td>
+<td style='text-align:center;'><a href='/styletwo/confirmDeleteDesignation?code=${designationBean.code}'>Delete</a></td>
+</tr>
+</mg:Designations>

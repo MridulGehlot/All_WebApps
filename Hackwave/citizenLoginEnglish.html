@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Citizen Portal - Login</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --border: #e2e8f0;
+      --text-dark: #1e293b;
+      --text-light: #64748b;
+      --background: #f1f5f9;
+      --white: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--white);
+      padding: 18px 40px;
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .card h2 {
+      margin-bottom: 8px;
+      color: var(--primary);
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    .card p {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+      font-size: 0.9rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 5px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .link {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .link a {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      header { font-size: 18px; padding: 14px; }
+      .card h2 { font-size: 1.5rem; }
+      .btn { font-size: 0.9rem; padding: 12px; }
+    }
+
+.toggleButton {
+  background: linear-gradient(135deg, #274474, #1417b8);
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+  width: 4%;
+  display: flex;
+  right: 300px;
+  top: 100px;
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+  text-decoration: underline;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.toggleButton:hover {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #fff;
+}
+  </style>
+</head>
+<body>
+  <header>Citizen Portal - Login</header>
+  <div class="container">
+        <a class="toggleButton" href="citizenLoginHindi.html">Hindi</a>
+    <div class="card">
+
+      <h2>Login</h2>
+      <p>Please enter your credentials to continue</p>
+      <form onsubmit="return loginUser(event)">
+          <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+      <div class="link">
+        <p>Don't have an account? <a href="citizenRegisterEnglish.html">Register</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loginUser(e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      if(!email || !password){ alert("Please enter both email and password"); return; }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailRegex.test(email)){ alert("Please enter a valid email address"); return; }
+      if(password.length < 6){ alert("Password must be at least 6 characters long"); return; }
+      /*
+      fetch("https://localhost:8080/login", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({ email, password })
+      })
+      .then(response => {
+        if (!response.ok) throw new Error("Login failed");
+        return response.json();
+      })
+      .then(data => {
+        alert("Login successful!");
+        // Redirect to citizen dashboard or another page
+        window.location.href = 'citizenPortal.html';
+      })
+      .catch(error => {
+        alert(error.message);
+      });
+      */
+     // For GET, use query params:
+     /*
+fetch('/api?param1=value1&param2=value2', { method: 'GET' });
+
+// For POST, you can use a body:
+fetch('/api', {
+  method: 'POST',
+  body: JSON.stringify({ param1: 'value1', param2: 'value2' }),
+  headers: { 'Content-Type': 'application/json' }
+});*/
+$.ajax({
+  url: 'login',
+  method: 'GET',
+  data: { email, password },
+  success: function(response) {
+    alert("Login successful!");
+    // Redirect to citizen dashboard or another page
+    window.location.href = 'citizenPortal.html';
+  },
+  error: function(xhr, status, error) {
+    alert("Login failed: " + error);
+  }
+});
+return false;
+    }
+
+    function speak(text) {
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.lang = "en-US";
+      window.speechSynthesis.speak(msg);
+    }
+
+    function startVoice(inputId, prompt) {
+      const inputField = document.getElementById(inputId);
+      if(inputField.dataset.listening === "true") return;
+      inputField.dataset.listening = "true";
+
+      inputField.focus();
+      speak(prompt);
+
+      const check = setInterval(() => {
+        if (!window.speechSynthesis.speaking) {
+          clearInterval(check);
+          if (!('webkitSpeechRecognition' in window)) {
+            alert("Sorry, your browser does not support Speech Recognition.");
+            inputField.dataset.listening = "false";
+            return;
+          }
+
+          const recognition = new webkitSpeechRecognition();
+          recognition.lang = "en-US";
+          recognition.interimResults = false;
+          recognition.maxAlternatives = 1;
+          recognition.start();
+
+           recognition.onresult = function(event) {
+  let text = event.results[0][0].transcript;
+
+  if(inputId === "email") {
+    // Convert common spoken words to symbols
+    text = text.replace(/\s+/g, ''); // remove spaces
+    text = text.replace(/attherate|attherate/gi, '@');
+    text = text.replace(/\bat\b/gi, '@');
+    text = text.replace(/\bdot\b/gi, '.');
+    text = text.replace(/\bfullstop\b/gi, '.');
+  }
+
+  inputField.value = text;
+};
+   
+
+          recognition.onerror = function() {
+            alert("Voice recognition error. Please try again.");
+          };
+
+          recognition.onend = function() {
+            inputField.dataset.listening = "false";
+          };
+        }
+      }, 200);
+    }
+
+    const inputPrompts = {
+      email: "Please say your email address",
+      password: "Please say your password"
+    };
+
+    Object.keys(inputPrompts).forEach(id => {
+      const inputField = document.getElementById(id);
+      inputField.addEventListener("click", () => startVoice(id, inputPrompts[id]));
+    });
+  </script>
+</body>
+</html>

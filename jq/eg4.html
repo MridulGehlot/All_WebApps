@@ -1,0 +1,71 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<style>
+.cool
+{
+border:1px solid black;
+border-collapse:collapse;
+}
+</style>
+<script>
+$(()=>{
+$("table").addClass("cool");
+$("table th").addClass("cool");
+$("table td").addClass("cool");
+
+/*
+$("table thead").css("background","gray");
+$("table th:nth-child(2)").css("border-right","1px solid white");
+$("table th:nth-child(1)").css("border-right","1px solid white");
+*/
+$("table th").css("background","gray");
+$("table th:eq(1)").css("border-right","1px solid white");
+$("table th:eq(0)").css("border-right","1px solid white");
+
+$("table tbody tr").filter(":even").css("background","lightgray");
+$("table tbody td:contains('Ujjain')").css("background","pink");
+$("table tbody td:contains('4.')").next().css("color","brown");
+$("table tbody td:contains('4.')").nextAll().addBack().css("font-style","italic");
+
+$("table td:contains('Indore')").parent().css("background","blue");
+$("table tbody td:contains('Mumbai')").children().css("font-size","25pt");
+
+});
+</script>
+</head>
+<body>
+<table>
+<thead>
+<tr>
+<th>S.no.</th>
+<th>Name</th>
+<th>City</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.</td><td>Mridul</td><td>Ujjain</td>
+</tr>
+<tr>
+<td>2.</td><td>Nihal</td><td>Dewas</td>
+</tr>
+<tr>
+<td>3.</td><td>Amit</td><td>Indore</td>
+</tr>
+<tr>
+<td>4.</td><td>Suresh</td><td>Jabalpur</td>
+</tr>
+<tr>
+<td>5.</td><td>Gupta ji</td><td>Mumbai<span>(Maharashtra)</span></td>
+</tr>
+<tr>
+<td>6.</td><td>Ramesh</td><td>Ujjain</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

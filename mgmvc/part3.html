@@ -1,0 +1,121 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>MGMVC Timer Based</title>
+<script>
+//Amit Library Creator
+var mgmvc={
+"model":null,
+"render":function()
+{
+mgmvc.disp.innerHTML=mgmvc.rawTemplate.replace(/{{\s*(\w+)\s*}}/g,function(match,key){
+return mgmvc.model[key];
+});
+},
+"disp":null,
+"rawTemplate":null,
+"elems":[],
+"startup":function(){
+mgmvc.disp=document.getElementById('disp');
+mgmvc.rawTemplate=disp.innerHTML;
+var allTags=document.getElementsByTagName("*");
+for(var i=0;i<allTags.length;i++)
+{
+if(allTags[i].hasAttribute("mgmvc-attribute"))
+{
+(function(){
+var element=allTags[i];
+var name=element.getAttribute("mgmvc-attribute");
+var bindTo=element.getAttribute("mgmvc-bindTo");
+mgmvc.elems.push({
+"name":name,
+"tag":element
+});
+if(mgmvc.model[name]!==undefined)
+{
+if(element.type==="radio") 
+{
+if(mgmvc.model[name]==element.value) element.checked=true;
+else element.checked=false;
+}
+else if(element.type==="selectedOptions")
+{
+for(let opt of element.options)
+{
+opt.selected=mgmvc.model[name].includes(opt.value);
+}
+}
+else if(element.type==="checkbox")
+{
+if(mgmvc.model[name]) element.checked=true;
+else element.checked=false;
+}
+else element.value=mgmvc.model[name];
+
+element.addEventListener("input",function(){
+if(this.type==="radio") 
+{
+mgmvc.model[name]=this.value;
+}
+else if(element.type==="selectedOptions")
+{
+mgmvc.model[name]=this.value;
+}
+else if(element.type==="checkbox")
+{
+mgmvc.model[name]=this.checked;
+}
+else if(bindTo && (bindTo.startsWith("selection") || bindTo.startsWith("scroll")))
+{
+mgmvc.model[name]=element[bindTo];
+}
+else mgmvc.model[name]=this.value;
+});
+
+
+// **--- Add the event listener for cursor tracking here ---**
+if (element.tagName === "TEXTAREA" && name === "cursor") {
+    const trackCursor = () => {
+        mgmvc.model[name] = element.selectionStart;
+    };
+    element.addEventListener("keyup", trackCursor);
+    element.addEventListener("mouseup", trackCursor);
+    element.addEventListener("focus", trackCursor);
+}
+
+}//if unbdefined ends
+})(); //IIFE
+}//if tag is present
+}//for loop ends here
+mgmvc.render();
+},//function ends
+};
+setInterval(function(){
+mgmvc.render();
+},1000);
+</script>
+<script>
+//Bobby Library User
+var ds={
+"xyz":"Mridul"
+};
+window.addEventListener("load",function(){
+mgmvc.model=ds;
+mgmvc.startup();
+});
+function change()
+{
+ds.xyz=Math.floor(Math.random()*10);
+console.log(ds.xyz);
+}
+</script>
+</head>
+<body>
+<div style="border:1px groove green;width:450px;padding:10px" id="disp">
+Hello : {{xyz}}
+<br><br>
+<button onclick='change()'>Change</button>
+</div>
+</body>
+</html>

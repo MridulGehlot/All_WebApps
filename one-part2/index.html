@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>My Second Web Application</title>
+<script>
+function validate(frm)
+{
+var eml=frm.em.value.trim();
+var v="@.com";
+var e=0;
+while(e<v.length)
+{
+if(eml.indexOf(v.charAt(e))==-1)
+{
+alert("only .com allowed and should contain @ as a symbol");
+return false;
+}
+e++;
+}
+return true;
+}
+</script>
+</head>
+<body>
+<center>
+<h1>Sign Up Page</h1>
+<br><br>
+<form action="/two/save" onsubmit="return validate(this)">
+Your Email: 
+<input type="email" id="em" name="email-id"><br>
+Your Password: 
+<input type="password" id="ps" name="email-password"><br>
+<button type='submit'>Submit</button>
+</form>
+</center>
+</body>
+</html>

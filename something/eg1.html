@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>AJAX Examples</title>
+<script>
+function populateDesignations()
+{
+var xmlHttpRequest=new XMLHttpRequest();
+xmlHttpRequest.onreadystatechange=function()
+{
+if(this.readyState==4)
+{
+if(this.status==200)
+{
+responseData=this.responseText;
+var designationsComboBox=document.getElementById("designationCode");
+var splits=responseData.split(",");
+var i;
+var obj;
+for(i=0;i<splits.length;i+=2)
+{
+obj=document.createElement("option");
+obj.value=splits[i];
+obj.text=splits[i+1];
+designationsComboBox.appendChild(obj);
+}
+}
+else
+{
+alert("Some Problem");
+}
+}
+};
+xmlHttpRequest.open('GET','servletOne',true);
+xmlHttpRequest.send();
+}
+window.addEventListener('load',populateDesignations);
+</script>
+</head>
+<body>
+<h1>Get Type Request</h1>
+<select id='designationCode'>
+</select>
+<br>
+<a href='index.html'>Home</a>
+</body>
+</html>

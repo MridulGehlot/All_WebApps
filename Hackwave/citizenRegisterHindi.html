@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>नागरिक पोर्टल - पंजीकरण</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --border: #e2e8f0;
+      --text-dark: #1e293b;
+      --text-light: #64748b;
+      --background: #f1f5f9;
+      --white: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--white);
+      padding: 18px 40px;
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .card h2 {
+      margin-bottom: 8px;
+      color: var(--primary);
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    .card p {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+      font-size: 0.9rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      outline: none;
+    }
+
+    .row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .row .input-group {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 5px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .link {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .link a {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        padding: 1.5rem;
+      }
+      .row {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        font-size: 18px;
+        padding: 14px;
+      }
+      .card h2 {
+        font-size: 1.5rem;
+      }
+      .btn {
+        font-size: 0.9rem;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>नागरिक पोर्टल</header>
+  <div class="container">
+    <div class="card">
+      <h2>पंजीकरण करें</h2>
+      <p>कृपया अपना खाता बनाने के लिए नीचे फ़ॉर्म भरें</p>
+      <form onsubmit="return registerUser(event)">
+        <div class="input-group">
+          <label for="fullName">पूरा नाम</label>
+          <input type="text" id="fullName" required>
+        </div>
+        <div class="input-group">
+          <label for="email">ईमेल</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="input-group">
+          <label for="phoneNumber">फोन नंबर</label>
+          <input type="tel" id="phoneNumber" required>
+        </div>
+        <div class="input-group">
+          <label for="street">सड़क का नाम</label>
+          <input type="text" id="street" required>
+        </div>
+        <div class="row">
+          <div class="input-group">
+            <label for="city">शहर</label>
+            <input type="text" id="city" required>
+          </div>
+          <div class="input-group">
+            <label for="state">राज्य</label>
+            <input type="text" id="state" required>
+          </div>
+          <div class="input-group">
+            <label for="zipCode">पिन कोड</label>
+            <input type="text" id="zipCode" required>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="password">पासवर्ड</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="btn">पंजीकरण करें</button>
+      </form>
+      <div class="link">
+        <p>पहले से खाता है? <a href="login-hindi.html">लॉगिन करें</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function registerUser(e) {
+      e.preventDefault();
+      alert("पंजीकरण सफल हुआ! (Demo)");
+    }
+
+    function speak(text) {
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.lang = "hi-IN"; // Hindi
+      window.speechSynthesis.speak(msg);
+    }
+
+    function startVoice(inputId, prompt) {
+  const inputField = document.getElementById(inputId);
+  if (inputField.dataset.listening === "true") return;
+  inputField.dataset.listening = "true";
+
+  inputField.focus();
+  speak(prompt);
+
+  const check = setInterval(() => {
+    if (!window.speechSynthesis.speaking) {
+      clearInterval(check);
+
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("क्षमा करें, आपका ब्राउज़र वॉइस रिकग्निशन सपोर्ट नहीं करता।");
+        inputField.dataset.listening = "false";
+        return;
+      }
+
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = inputId === "email" ? "en-US" : "hi-IN"; // Email in English, others in Hindi
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.start();
+
+      recognition.onresult = function(event) {
+  let text = event.results[0][0].transcript;
+
+  if(inputId === "email") {
+    // Convert common spoken words to symbols
+    text = text.replace(/\s+/g, ''); // remove spaces
+    text = text.replace(/attherate|attherate/gi, '@');
+    text = text.replace(/\bat\b/gi, '@');
+    text = text.replace(/\bdot\b/gi, '.');
+    text = text.replace(/\bfullstop\b/gi, '.');
+  }
+
+  inputField.value = text;
+};
+
+
+      recognition.onerror = function() {
+        alert(inputId === "email" 
+              ? "Voice recognition error. Please try again."
+              : "वॉइस रिकग्निशन में त्रुटि। कृपया पुनः प्रयास करें।");
+      };
+
+      recognition.onend = function() {
+        inputField.dataset.listening = "false";
+      };
+    }
+  }, 200);
+}
+
+const inputPrompts = {
+  fullName: "कृपया अपना पूरा नाम बताएं",
+  email: "कृपया अपना ईमेल पता बताएं",
+  phoneNumber: "कृपया अपना फोन नंबर बताएं",
+  street: "कृपया सड़क का नाम बताएं",
+  city: "कृपया शहर का नाम बताएं",
+  state: "कृपया राज्य का नाम बताएं",
+  zipCode: "कृपया पिन कोड बताएं",
+  password: "कृपया पासवर्ड बताएं"
+};
+
+Object.keys(inputPrompts).forEach(id => {
+  const inputField = document.getElementById(id);
+  inputField.addEventListener("click", () => startVoice(id, inputPrompts[id]));
+});
+  </script>
+</body>
+</html>

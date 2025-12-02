@@ -1,0 +1,51 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>JQuery Examples</title>
+
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+  <style>
+  .ui-autocomplete {
+    max-height: 100px;
+    overflow-y: auto;
+    /* prevent horizontal scrollbar */
+    overflow-x: hidden;
+  }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+
+<script>
+$(()=>{
+var tags=["Umesh","Ujjain","Ujwal","Udaipur","Urfi javed","Uford","Umar","Uja","Ulaaj","Uadsad","ussa","usssss"];
+for(var i=0;i<tags.length;i++){
+  $("#blogs").append(`<div>${tags[i]}</div>`);
+}
+$("#tags").autocomplete({
+source:tags,
+select:function(event,ui){
+  selectElement(ui.item.label);
+}
+});
+
+});
+function selectElement(label){
+  $(`#blogs :contains(${label})`).remove();
+  $("#blogs").prepend(`<div>${label}</div>`);
+}
+
+</script>
+</head>
+<body>
+<div>
+  <label for="tags">Tags: </label>
+  <input id="tags">
+</div>
+
+<div id="blogs">
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<script>
+$(()=>{
+$("#button1").click(function(){
+$("#d1").load("eg2.html",function(){
+alert('i am callback');
+});
+});
+$("#button2").click(function(){
+$("#d2").load("eg3.html");
+});
+$("#button3").click(function(){
+$("#d3").load("eg4.html");
+});
+
+});
+</script>
+</head>
+<body>
+<button type='button' id='button1'>eg2</button><div id='d1'></div>
+<button type='button' id='button2'>eg3</button><div id='d2'></div>
+<button type='button' id='button3'>eg4</button><div id='d3'></div>
+</body>
+</html>

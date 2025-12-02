@@ -1,0 +1,74 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>MGMVC</title>
+<script>
+//Amit Library Developer
+var mgmvc={
+"names": [],
+"model": null,
+startup: function () 
+{
+var allTags = document.getElementsByTagName("*");
+for (var i = 0; i < allTags.length; i++) {
+if (allTags[i].hasAttribute("mgmvc-attribute")) {
+var element = allTags[i];
+var name = element.getAttribute("mgmvc-attribute");
+mgmvc.names.push(name);
+element.value = mgmvc.model[name];
+// Input -> Model
+element.addEventListener("input", function () {
+var key = this.getAttribute("mgmvc-attribute");
+mgmvc.model[key] = this.value; // Still points to Proxy
+});
+}
+}
+
+// Replace model with proxy right where user expects:
+mgmvc.model = new Proxy(mgmvc.model, {
+set(target, property, value) {
+target[property] = value;
+// Model -> Input(s)
+var els = document.querySelectorAll("[mgmvc-attribute='" + property + "']");
+for (var i = 0; i < els.length; i++) {
+els[i].value = value;
+}
+return true;
+}
+});
+
+// *Also* swap out the user's original variable:
+window.ds = mgmvc.model;
+}
+};
+</script>
+
+<script>
+//Bobby Library User
+var ds={
+"num":0
+};
+window.addEventListener("load",function(){
+mgmvc.model=ds;
+mgmvc.startup();
+});
+function fact()
+{
+var nn=ds.num;
+var ans=nn;
+for(var i=1;i<nn;i++)
+{
+ans*=i;
+}
+alert(ans);
+ds.num=0;
+}
+</script>
+</head>
+<body>
+<div style="border:1px groove green;width:250px;padding:10px">
+Num : <input type='number' id='number' name='number' mgmvc-attribute="num"><br><br>
+<button onclick='fact()'>Factorial</button>
+</div>
+</body>
+</html>

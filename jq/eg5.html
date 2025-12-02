@@ -1,0 +1,137 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<style>
+.xyz
+{
+font-size:20pt;
+color:brown;
+font-weight:bold;
+}
+</style>
+<script>
+function $(k)
+{
+alert('just do it '+k);
+}	
+function doSomething()
+{
+//$("#button1").css("color","red");
+jQuery("#button1").css("color","red");
+}
+jQuery.noConflict();
+/*
+$(()=>{
+alert('working');
+});
+*/
+
+jQuery(($)=>{
+$("#button2").on('click',function(){
+alert("button 2 clicked");
+});
+$("#button3").on('click',function(){
+$(this).css("color","red");
+});
+$("#button4").click(function(ev){
+$('#button4').css("font-size","22pt");
+});
+$("#button5").click(function(ev){
+$("#abcd").toggleClass("xyz");
+});
+/*
+$("#mainContainer").click(function(ev){
+alert('main Container clicked');
+});
+*/
+$("#mainContainer").click(function(ev){
+if(ev.target==this)alert('main Container clicked');
+});
+$("#mainContainer2").click(function(ev){
+alert('main Container clicked2');
+});
+$("#childContainer2").click(function(ev){
+alert('child Container clicked2');
+});
+$("#mmm").click(function(ev){
+alert('mmm clicked');
+ev.stopPropagation();
+});
+$("#button7").click(function(ev){
+alert('button 7 clicked');
+ev.stopPropagation();
+});
+$("#button8").click(function(ev){
+alert("form is being submitted with value - "+$("#nm").val());
+alert($("#nm").val().length);
+if($("#nm").val()==0)
+{
+ev.preventDefault();
+}
+});
+$("#d1").click(function(ev){
+if($(ev.target).is("#d1")) alert('d1 clicked');
+if($(ev.target).is("#d2")) alert('d2 clicked');
+if($(ev.target).is("#s1")) alert('s1 clicked');
+});
+$("#button9").click(function(ev){
+alert('button9 clicked');
+$("#button10").trigger('click');
+$(this).off('click');
+});
+$("#button10").click(function(ev){
+alert('button10 clicked');
+});
+});
+
+</script>
+</head>
+<body>
+<button id='button1' onclick='doSomething()'>CLick Me(1)</button>
+<button id='button2' type='button'>CLick Me(2)</button>
+<button id='button3' type='button'>CLick Me(3)</button>
+<button id='button4' type='button'>CLick Me(4)</button>
+<button id='button5' type='button'>CLick Me(5)</button>
+
+<div id='abcd' class='xyz'>
+God is great, Ujjain is city of gods
+</div>
+
+<div id='mainContainer'>
+Some Matter in Main Container
+<div id='childContainer'>
+Some Matter in Child Container
+<span id='lmn'><button id='button6' type='button'>CLick Me(6)</button></span>
+</div>
+</div>
+<br><Br>
+<div id='mainContainer2'>
+Some Matter in Main Container2
+<div id='childContainer2'>
+Some Matter in Child Container2
+<span id='mmm'>Cool Stuff<button id='button7' type='button'>CLick Me(7)</button></span>
+</div>
+</div>
+<br>
+<br>
+<form action='whatever'>
+Enter Something <input type='text' id='nm'><br>
+<button id='button8' type='submit'>CLick Me(8)</button>
+</form>
+
+<div id='d1'>
+Good<br>
+<div id='d2'>
+Bad<br>
+<span id='s1'>Ugly</span>
+</div>
+</div>
+
+<button id='button9' type='button'>CLick Me(9)</button>
+<button id='button10' type='button'>CLick Me(10)</button>
+
+</body>
+</html>

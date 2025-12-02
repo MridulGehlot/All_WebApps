@@ -1,0 +1,69 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta chraset='utf-8'>
+<title>HR Application</title>
+<script>
+function cancelAddition()
+{
+document.getElementById('cancelAdditionForm').submit();
+}
+function validate(frm)
+{
+var title=frm.title.value.trim();
+var error=document.getElementById('titleErrorSection');
+if(title.length==0)
+{
+error.innerHTML='Title Required';
+frm.title.focus();
+return false;
+}
+return true;
+}
+</script>
+</head>
+<body>
+<!-- Main Container Starts Here -->
+<div style='widht:90vw;height:auto;border:1px solid black'>
+<!-- Header Start-->
+<div style='margin:5px;widht:90vw;height:auto;border:1px solid black'>
+<img src='/styleone/images/logo.png' style='float:left;height:90px'>
+<div style='margin-top:20px;margin-bottom:20px;margin-left:20px;font-size:20pt;'>
+<h3>MG Companies</h3>
+</div>
+</div> <!-- Header End-->
+<!-- Container Section Starts Here -->
+<div style='border:1px solid white;width:98vw;height:auto;margin:5px;'>
+
+<!-- Left Panel Start -->
+<div style='border:1px solid black;float:left;height:60vh;margin:5px;padding:5px;'>
+<a href='/styleone/designationsView'>Designations</a><br>
+<a href='/styleone/employeesView'>Employees</a>
+</div>
+<!-- Left Panel End -->
+
+<!-- Right Panel Start -->
+<div style='border:1px solid black;height:60vh;margin-left:105px;margin-right:5px;margin-top:5px;margin-bottom:5px;padding:5px;'>
+<h1>Designation (ADD Module)</h1>
+<form action='/styleone/addDesignation' onsubmit='return validate(this)'>
+Designation
+<input type='text' id='title' name='title' maxlength='35' size='36'>
+<span id='titleErrorSection' style='color:red'></span><br>
+<button type='submit'>Add</button>
+<button type='button' onclick='cancelAddition()'>Cancel</button>
+</form>
+</div>
+<form id='cancelAdditionForm' action='/styleone/designationsView'>
+</form>
+<!-- Right Panel End -->
+
+</div> <!-- Container Ends Here -->
+<!-- Footer Starts Here -->
+<div style='border:1px solid white;margin:5px;height:auto;'>
+<center>
+<h3>&copy MGCompanies 2025</h3>
+</center>
+</div> <!-- Footer Ends Here -->
+</div> <!-- Main Container ends Here -->
+</body>
+</html>

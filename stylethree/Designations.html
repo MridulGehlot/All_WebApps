@@ -1,0 +1,67 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta chraset='utf-8'>
+<title>HR Application</title>
+<link rel='stylesheet' type='text/css' href='/stylethree/css/styles.css'>
+<script src='/stylethree/js/Designations.js'></script>
+</head>
+<body>
+<!-- Main Container Starts Here -->
+<div class='main-container'>
+<!-- Header Start-->
+<div class='header'>
+<img src='/stylethree/images/logo.png' class='logo'>
+<div class='brand-name'>
+<h3>MG Companies</h3>
+</div>
+</div> <!-- Header End-->
+<!-- Container Section Starts Here -->
+<div class='content'>
+
+<!-- Left Panel Start -->
+<div class='content-left-panel'>
+<b>Designations</b><br>
+<a href='/stylethree/Employees.html'>Employees</a><br><br>
+<a href='/stylethree/index.jsp'>Home</a>
+</div>
+<!-- Left Panel End -->
+
+<!-- Right Panel Start -->
+<div id='content-right-panel' class='content-right-panel' style='overflow:scroll;'>
+
+<h1>Designations</h1>
+<table border='1' style='width:50vw;' id='designationsGridTable'>
+<thead>
+<tr>
+<td colspan='4' style='text-align:right;'><button type='button' onclick='addDesignationForm()'>Add New Designation</button></td>
+</tr>
+<tr>
+<th>S.No.</th>
+<th>Designation</th>
+<th>Edit</th>
+<th>Delete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style='text-align:right;' placeHolderId='serialNumber'></td>
+<td placeHolderId='title'></td>
+<td style='text-align:center;' placeHolderId='editOption'></td>
+<td style='text-align:center;' placeHolderId='deleteOption'></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Right Panel End -->
+
+</div> <!-- Container Ends Here -->
+<!-- Footer Starts Here -->
+<div class='footer'>
+<center>
+<h3>&copy MGCompanies 2025</h3>
+</center>
+</div> <!-- Footer Ends Here -->
+</div> <!-- Main Container ends Here -->
+</body>
+</html>

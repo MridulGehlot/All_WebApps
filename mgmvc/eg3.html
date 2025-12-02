@@ -1,0 +1,77 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>MGMVC Timer Based</title>
+<script>
+//Amit Library Creator
+var mgmvc={
+"model":null,
+"elems":[],
+"startup":function(){
+var allTags=document.getElementsByTagName("*");
+for(var i=0;i<allTags.length;i++)
+{
+if(allTags[i].hasAttribute("mgmvc-attribute"))
+{
+var element=allTags[i];
+var name=element.getAttribute("mgmvc-attribute");
+mgmvc.elems.push({
+"name":name,
+"tag":element
+});
+element.value=mgmvc.model[name];
+element.addEventListener("input",function(){
+mgmvc.model[name]=this.value;
+element.value = mgmvc.model[name];
+});
+}
+}
+
+}
+};
+//Timer
+/*
+setInterval(function(){
+for(var i=0;i<mgmvc.elems.length;i++)
+{
+console.log("i");
+var data=mgmvc.elems[i];
+var element=data.tag;
+var name=data.name;
+if(mgmvc.model[name]!=element.value)
+{
+element.value=mgmvc.model[name];
+}
+}
+},1000);
+*/
+</script>
+<script>
+//Bobby Library User
+var ds={
+"num":0
+};
+window.addEventListener("load",function(){
+mgmvc.model=ds;
+mgmvc.startup();
+});
+function fact()
+{
+var nn=ds.num;
+var ans=nn;
+for(var i=1;i<nn;i++)
+{
+ans*=i;
+}
+alert(ans);
+ds.num=0;
+}
+</script>
+</head>
+<body>
+<div style="border:1px groove green;width:250px;padding:10px">
+Num : <input type='number' id='number' name='number' mgmvc-attribute="num"><br><br>
+<button onclick='fact()'>Factorial</button>
+</div>
+</body>
+</html>

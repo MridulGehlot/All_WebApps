@@ -1,0 +1,44 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>Stage1</title>
+<script src='js/jquery.js'></script>
+<script>
+$(()=>{
+$("#myForm").submit(function(event){
+event.preventDefault();
+let title=$("#title").val();
+let data={
+"code":0,
+"title":title
+}
+$.ajax({
+"url":"mgService",
+"method":"POST",
+"data":JSON.stringify(data),
+"contentType": "application/json; charset=utf-8",
+"success":function(rawData)
+{
+if(rawData.isSuccess) alert("Done Added Sucessfully");
+else alert(rawData.exception.detailMessage);
+},
+"error":function()
+{
+alert("Cannot Connect To Backend");
+}
+});
+
+});
+});
+</script>
+</head>
+<body>
+<div>
+<form id='myForm'>
+<label>Enter Name Of Department : </label><input type="text" id='title'>
+<button>Submit</button>
+</form>
+</div>
+</body>
+</html>

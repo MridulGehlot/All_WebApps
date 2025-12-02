@@ -1,0 +1,70 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<style>
+.cool
+{
+color:blue;
+}
+.hot
+{
+color:red;
+}
+</style>
+<script>
+$(()=>{
+$("#someId > div").addClass("cool");
+$("#someId div:not('.cool')").addClass("hot");
+$("#someId div.cool").css("font-size","35pt");
+$("#someId div.hot").css("font-size","15pt");
+
+$("input[mg]").css("color","brown");
+$("input[mg=good]").css("font-size","25pt");
+$("input[mg^=good]").css("color","gray");
+$("input[mg$=four]").css("color","green");
+
+$("ul:even").css("color","yellow");
+$("li:odd").css("color","#800080");
+$("li:eq(1)").css("font-size","25pt");
+$("li:nth-child(3)").css("font-size","35pt");
+
+});
+</script>
+</head>
+<body>
+<div id='someId'>
+
+<div>
+Hello, How are you doing?
+<div>
+I am fine
+</div>
+</div>
+<div>
+What about you?
+<div>
+I am also fine
+</div>
+</div>
+
+<input type='text' value='one' mg='ok'></input><br>
+<input type='text' value='two'></input><br>
+<input type='text' value='three' mg='good'></input><br>
+<input type='text' value='four' mg='good four'></input><br>
+<input type='text' value='five' mg='good five'></input><br>
+
+<ul>
+<li>Ujjain</li>
+<li>Indore</li>
+<li>Dewas</li>
+<li>Mhow</li>
+<li>Mumbai</li>
+<li>Jaipur</li>
+</ul>
+
+</div>
+</body>
+</html>

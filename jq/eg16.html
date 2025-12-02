@@ -1,0 +1,62 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>Promises</title>
+<script src='jquery/jquery.js'></script>
+<script>
+function coolDown(num,fn)
+{
+var p=new Promise(function(done,problem){
+setTimeout(function(){
+if(num<=0)
+{
+problem("Cannot Cool Down more");
+return;
+}
+num=num/2;
+done(num);
+},3000);
+});
+return p;
+}
+$(()=>{
+/*
+$("#button1").click(function(){
+var x=100;
+coolDown(x,function(y){
+alert("Colled Down value of "+x+", is "+y);
+});
+});
+*/
+
+$("#button1").click(function(){
+var x=0;
+var p=coolDown(x);
+p.then(function(result)
+{
+alert(result);
+},function(r){
+alert(r);
+});
+});
+
+var rp=fetch("http://localhost:8080/jq/servletOne");
+rp.then(response => response.text())
+.then(text => alert(text))
+.catch(err => alert(err));
+
+/*
+var rp=fetch("http://localhost:8080/jq/servletOne");
+rp.then(function(data){
+var k=data.json();
+alert(k);
+},function(err){alert(err);});
+*/
+});
+</script>
+</head>
+<body>
+<button id='button1'>Click Me(1)</button>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<script>
+$(document).ready(function(){
+$("#myForm").submit(function(ev){
+ev.preventDefault();
+});
+});
+function submitEnquiry()
+{
+/*
+var firstName=$("#firstName").val();
+var lastName=$("#lastName").val();
+var age=$("#age").val();
+*/
+var data=$("#myForm").serialize();
+alert(data);
+var details=$("#details");
+details.html("");
+$.ajax({
+"url":"servletThree",
+"method":"POST",
+"data":data,
+"dataType":"text",
+"success":function(responseData){
+alert(responseData);
+var splits=responseData.split(",");
+details.html("First Name - "+splits[0]+" ,Last Name - "+splits[1]+" ,Age - "+splits[2]);
+},
+"failure":function(){
+alert("someProblem");
+},
+});
+}
+</script>
+</head>
+<body>
+<h1>Post Type Request</h1>
+<form id='myForm'>
+First Name <input type='text' id='firstName' name='firstName'><br>
+Last Name <input type='text' id='lastName' name='lastName'><br>
+Age <input type='text' id='age' name='age'><br>
+<button type='submit' onclick='submitEnquiry()'>Enquire</button>
+</form>
+<br>
+<div id='details'></div>
+<br>
+<a href='index.html'>Home</a>
+</body>
+</html>

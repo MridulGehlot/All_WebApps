@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 Rist - Plan Your Journey with Ease</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        html {
+  scroll-behavior: smooth;
+}
+        body {
+            font-family: 'Poppins', sans-serif;
+
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(11, 61, 145, 0.8), rgba(25, 118, 210, 0.7)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%2393c5fd" width="1200" height="600"/><path fill="%236366f1" d="M0 400c200-50 400-100 600-50s400 100 600 50v200H0z"/><circle cx="200" cy="150" r="30" fill="%23fbbf24" opacity="0.8"/><circle cx="800" cy="100" r="20" fill="%23f59e0b" opacity="0.6"/><path fill="%2334d399" d="M300 500c100-20 200-40 300-20s200 40 300 20v100H300z" opacity="0.7"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0B3D91, #1976D2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .testimonial-slider {
+            scroll-behavior: smooth;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu.active {
+                display: block;
+            }
+        }
+    </style>
+
+<!-- NOTE: Additional reveal animation CSS is injected below -->
+<style>
+    /* Reveal-on-scroll helpers */
+    .reveal {
+        opacity: 0;
+        transform: translateY(20px) scale(0.995);
+        transition: opacity 600ms ease, transform 600ms ease;
+        will-change: opacity, transform;
+    }
+
+    .reveal.revealed {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    /* Stagger helper (applies transition-delay via inline style if needed) */
+    .reveal-stagger-1 { transition-delay: 80ms; }
+    .reveal-stagger-2 { transition-delay: 160ms; }
+    .reveal-stagger-3 { transition-delay: 240ms; }
+
+    /* Small prefer-reduced-motion support */
+    @media (prefers-reduced-motion: reduce) {
+        .reveal, .reveal.revealed { transition: none; transform: none; }
+    }
+</style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Header -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold gradient-text">2-Rist</div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-blue-600 font-semibold border-b-2 border-blue-600">Home</a>
+                    <a href="#tour-guide" class="text-gray-700 hover:text-blue-600 transition">Tour Guide</a>
+                    <a href="#booking" class="text-gray-700 hover:text-blue-600 transition">Booking</a>
+                    <a href="#hotels" class="text-gray-700 hover:text-blue-600 transition">Hotels</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button
+                        class="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white px-6 py-2 rounded-full font-semibold transition">
+                        Book Now
+                    </button>
+
+                    <!-- Mobile menu button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden bg-white border-t">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="#" class="block px-3 py-2 text-blue-600 font-semibold">Home</a>
+                    <a href="#tour-guide" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Tour Guide</a>
+                    <a href="#booking" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Booking</a>
+                    <a href="#hotels" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Hotels</a>
+                    <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center justify-center text-center text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">Plan Your Journey<br>with Ease</h1>
+            <p class="text-xl md:text-2xl mb-12 opacity-90 max-w-3xl mx-auto">
+                Discover amazing destinations, book seamless travel, and find perfect accommodations all in one place
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('tour-guide')"
+                    class="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition text-lg">
+                    🗺 Explore Tours
+                </button>
+                <button onclick="scrollToSection('booking')"
+                    class="bg-blue-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-700 transition text-lg">
+                    ✈ Book Travel
+                </button>
+                <button onclick="scrollToSection('hotels')"
+                    class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full font-semibold hover:from-purple-700 hover:to-pink-700 transition text-lg">
+                    🏨 Find Hotels
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Feature Cards -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold text-center gradient-text mb-4">Your Travel Companion</h2>
+            <p class="text-center text-gray-600 mb-16 text-lg max-w-3xl mx-auto">
+                Everything you need for the perfect trip - from expert-guided tours to seamless bookings and luxury
+                accommodations
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Tour Guide Card -->
+                <div id="tour-guide" class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-3xl p-8 card-hover"
+                    onclick="openTourGuideModal()">
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl text-white">
+                            🗺
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Tour Guide Services</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Choose from our curated tours or create your own custom itinerary with expert local guides
+                        </p>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="bg-white rounded-lg p-3 text-left">
+                                <span class="font-semibold text-blue-600">📋 Auto-Generated Tours</span>
+                                <p class="text-sm text-gray-600">Pre-planned itineraries for popular destinations</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 text-left">
+                                <span class="font-semibold text-blue-600">✏ Customizable Tours</span>
+                                <p class="text-sm text-gray-600">Design your own adventure with our experts</p>
+                            </div>
+                        </div>
+
+                        <button
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition">
+                            Explore Tours
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Booking Card -->
+                <div id="booking" class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-3xl p-8 card-hover"
+                    onclick="openBookingModal()">
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl text-white">
+                            🎫
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Travel Booking</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Book trains, buses, and flights with real-time availability and instant confirmation
+                        </p>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="bg-white rounded-lg p-3 text-left">
+                                <span class="font-semibold text-green-600">🚂 Railway Booking</span>
+                                <p class="text-sm text-gray-600">All classes, real-time seat availability</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 text-left">
+                                <span class="font-semibold text-green-600">🚌 Bus Booking</span>
+                                <p class="text-sm text-gray-600">Multiple operators, comfortable journeys</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 text-left">
+                                <span class="font-semibold text-green-600">✈ Flight Booking</span>
+                                <p class="text-sm text-gray-600">Domestic & international, best prices</p>
+                            </div>
+                        </div>
+
+                        <button
+                            class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition">
+                            Book Travel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hotels Card -->
+                <div id="hotels" class="bg-gradient-to-br from-purple-50 to-pink-100 rounded-3xl p-8 card-hover"
+                    onclick="openHotelsModal()">
+                    <div class="text-center">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl text-white">
+                            🏨
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Hotel Booking</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            From luxury villas to budget rooms, find the perfect accommodation for every occasion
+                        </p>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="bg-white rounded-lg p-3 text-left">
+                                <span class="font-semibold text-purple-600">🏖 Luxury Villas</span>
+                                <p class="text-sm text-gray-600">Private villas with premium amenities</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 text-left">
+                                <span class="font-semibold text-purple-600">🛏 Hotel Rooms</span>
+                                <p class="text-sm text-gray-600">Single, double, and suite options</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 text-left">
+                                <span class="font-semibold text-purple-600">🎭 Event Venues</span>
+                                <p class="text-sm text-gray-600">Full hotels & auditoriums for events</p>
+                            </div>
+                        </div>
+
+                        <button
+                            class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-semibold transition">
+                            Find Hotels
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Highlights Section -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Why Choose 2Rist?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        🛡
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Safe Travel</h3>
+                    <p class="opacity-90">Comprehensive insurance and 24/7 emergency support for peace of mind</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        💰
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Affordable Travel</h3>
+                    <p class="opacity-90">Best prices guaranteed with transparent pricing and no hidden fees</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        📞
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">24/7 Support</h3>
+                    <p class="opacity-90">Round-the-clock assistance for bookings, changes, and travel queries</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        👨‍🏫
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Expert Guides</h3>
+                    <p class="opacity-90">Local experts with deep cultural knowledge and years of experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center gradient-text mb-12">What Our Travelers Say</h2>
+            <div id="testimonial-container" class="flex overflow-x-auto testimonial-slider gap-6 pb-4">
+                <!-- Testimonial 1 -->
+                <div class="flex-shrink-0 w-80 bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-pink-400 to-red-500 rounded-full flex items-center justify-center text-white text-xl">
+                            👩
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="font-semibold text-gray-800">Priya Sharma</h4>
+                            <div class="flex text-yellow-400">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Absolutely amazing experience! The tour guide was knowledgeable,
+                        the bookings were seamless, and the hotel was perfect. Will definitely use 2Rist again!"
+                    </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="flex-shrink-0 w-80 bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white text-xl">
+                            👨
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="font-semibold text-gray-800">Michael Johnson</h4>
+                            <div class="flex text-yellow-400">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Best travel platform I've used! Everything from flight booking to
+                        hotel reservations was smooth. The custom tour option is fantastic!"</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="flex-shrink-0 w-80 bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-green-400 to-teal-500 rounded-full flex items-center justify-center text-white text-xl">
+                            👩
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="font-semibold text-gray-800">Sarah Williams</h4>
+                            <div class="flex text-yellow-400">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"The villa booking for our family reunion was perfect! Great
+                        location, amazing amenities, and excellent customer service throughout."</p>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="flex-shrink-0 w-80 bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-orange-400 to-yellow-500 rounded-full flex items-center justify-center text-white text-xl">
+                            👨
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="font-semibold text-gray-800">Amit Patel</h4>
+                            <div class="flex text-yellow-400">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Booked our entire corporate retreat through 2Rist. From
+                        transportation to accommodation to guided tours - everything was flawless!"</p>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="flex-shrink-0 w-80 bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-indigo-400 to-blue-500 rounded-full flex items-center justify-center text-white text-xl">
+                            👩
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="font-semibold text-gray-800">Lisa Chen</h4>
+                            <div class="flex text-yellow-400">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Solo traveler here - felt completely safe and supported throughout
+                        my journey. The 24/7 support really works! Highly recommended."</p>
+                </div>
+            </div>
+
+            <!-- Navigation buttons -->
+            <div class="flex justify-center mt-8 gap-4">
+                <button onclick="scrollTestimonials('left')"
+                    class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full transition">
+                    ←
+                </button>
+                <button onclick="scrollTestimonials('right')"
+                    class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full transition">
+                    →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">🌍 2Rist</div>
+                    <p class="text-gray-300 mb-4">Your trusted partner for unforgettable travel experiences across the
+                        globe.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-blue-400 hover:text-blue-300 text-xl transition">📘</a>
+                        <a href="#" class="text-blue-400 hover:text-blue-300 text-xl transition">📷</a>
+                        <a href="#" class="text-blue-400 hover:text-blue-300 text-xl transition">🐦</a>
+                        <a href="#" class="text-blue-400 hover:text-blue-300 text-xl transition">📺</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">About Us</a></li>
+                        <li><a href="#tour-guide" class="text-gray-300 hover:text-white transition">Tour Guide</a></li>
+                        <li><a href="#booking" class="text-gray-300 hover:text-white transition">Travel Booking</a></li>
+                        <li><a href="#hotels" class="text-gray-300 hover:text-white transition">Hotel Booking</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Cancellation Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                    <p class="text-gray-300 mb-4">Get travel tips, exclusive deals, and destination guides!</p>
+                    <form id="newsletter-form" onsubmit="handleNewsletter(event)" class="flex" aria-label="Subscribe to newsletter">
+                        <input id="newsletter-email" name="email" type="email" placeholder="Your email" class="flex-1 px-3 py-2 rounded-l-lg text-gray-800"
+                            required aria-required="true">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-r-lg transition">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 2Rist Tours & Travels. All rights reserved. | Made with ❤ for travelers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Tour Guide Modal -->
+    <div id="tourGuideModal"
+        class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-90vh overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold gradient-text">Tour Guide Services</h2>
+                    <button onclick="closeModal('tourGuideModal')"
+                        class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">🗺 Auto-Generated Tours</h3>
+                        <div class="space-y-3">
+                            <div class="border rounded-lg p-4 hover:bg-blue-50 transition cursor-pointer">
+                                <h4 class="font-semibold">Golden Triangle (Delhi-Agra-Jaipur)</h4>
+                                <p class="text-sm text-gray-600">4 Days | ₹12,999 | Cultural Heritage</p>
+                            </div>
+                            <div class="border rounded-lg p-4 hover:bg-blue-50 transition cursor-pointer">
+                                <h4 class="font-semibold">Kerala Backwaters</h4>
+                                <p class="text-sm text-gray-600">5 Days | ₹16,999 | Nature & Wellness</p>
+                            </div>
+                            <div class="border rounded-lg p-4 hover:bg-blue-50 transition cursor-pointer">
+                                <h4 class="font-semibold">Goa Beach Paradise</h4>
+                                <p class="text-sm text-gray-600">3 Days | ₹9,999 | Beach & Nightlife</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">✏ Customize Your Tour</h3>
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Destination" class="w-full p-3 border rounded-lg">
+                            <input type="number" placeholder="Number of days" class="w-full p-3 border rounded-lg">
+                            <input type="number" placeholder="Number of people" class="w-full p-3 border rounded-lg">
+                            <select class="w-full p-3 border rounded-lg">
+                                <option>Budget Range</option>
+                                <option>Budget (₹5,000-15,000)</option>
+                                <option>Mid-range (₹15,000-30,000)</option>
+                                <option>Luxury (₹30,000+)</option>
+                            </select>
+                            <textarea placeholder="Special requirements..."
+                                class="w-full p-3 border rounded-lg h-20"></textarea>
+                            <button type="submit"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition">
+                                Get Custom Quote
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal"
+        class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-90vh overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold gradient-text">Travel Booking</h2>
+                    <button onclick="closeModal('bookingModal')"
+                        class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="border rounded-xl p-6 hover:border-blue-500 transition cursor-pointer">
+                        <div class="text-center">
+                            <div class="text-4xl mb-3">🚂</div>
+                            <h3 class="text-xl font-semibold mb-2">Railway Booking</h3>
+                            <p class="text-gray-600 mb-4">Book train tickets across India with real-time availability
+                            </p>
+                            <form class="space-y-3">
+                                <input type="text" placeholder="From" class="w-full p-2 border rounded">
+                                <input type="text" placeholder="To" class="w-full p-2 border rounded">
+                                <input type="date" class="w-full p-2 border rounded">
+                                <button type="submit"
+                                    class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-semibold transition">
+                                    Search Trains
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-xl p-6 hover:border-blue-500 transition cursor-pointer">
+                        <div class="text-center">
+                            <div class="text-4xl mb-3">🚌</div>
+                            <h3 class="text-xl font-semibold mb-2">Bus Booking</h3>
+                            <p class="text-gray-600 mb-4">Comfortable bus journeys with multiple operators</p>
+                            <form class="space-y-3">
+                                <input type="text" placeholder="From" class="w-full p-2 border rounded">
+                                <input type="text" placeholder="To" class="w-full p-2 border rounded">
+                                <input type="date" class="w-full p-2 border rounded">
+                                <button type="submit"
+                                    class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-semibold transition">
+                                    Search Buses
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-xl p-6 hover:border-blue-500 transition cursor-pointer">
+                        <div class="text-center">
+                            <div class="text-4xl mb-3">✈</div>
+                            <h3 class="text-xl font-semibold mb-2">Flight Booking</h3>
+                            <p class="text-gray-600 mb-4">Domestic and international flights at best prices</p>
+                            <form class="space-y-3">
+                                <input type="text" placeholder="From" class="w-full p-2 border rounded">
+                                <input type="text" placeholder="To" class="w-full p-2 border rounded">
+                                <input type="date" class="w-full p-2 border rounded">
+                                <button type="submit"
+                                    class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-semibold transition">
+                                    Search Flights
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotels Modal -->
+    <div id="hotelsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-6xl w-full max-h-90vh overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold gradient-text">Hotel Booking</h2>
+                    <button onclick="closeModal('hotelsModal')"
+                        class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="border rounded-xl p-6 hover:border-purple-500 transition cursor-pointer">
+                        <div class="text-center">
+                            <div class="text-4xl mb-3">🏖</div>
+                            <h3 class="text-xl font-semibold mb-2">Luxury Villas</h3>
+                            <p class="text-gray-600 mb-4">Private villas with premium amenities and stunning views</p>
+                            <div class="text-lg font-bold text-purple-600 mb-3">From ₹15,000/night</div>
+                            <button
+                                class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded font-semibold transition">
+                                Browse Villas
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-xl p-6 hover:border-purple-500 transition cursor-pointer">
+                        <div class="text-center">
+                            <div class="text-4xl mb-3">🛏</div>
+                            <h3 class="text-xl font-semibold mb-2">Hotel Rooms</h3>
+                            <p class="text-gray-600 mb-4">Comfortable rooms from budget to luxury options</p>
+                            <div class="text-lg font-bold text-purple-600 mb-3">From ₹2,000/night</div>
+                            <button
+                                class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded font-semibold transition">
+                                Find Rooms
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-xl p-6 hover:border-purple-500 transition cursor-pointer">
+                        <div class="text-center">
+                            <div class="text-4xl mb-3">🏨</div>
+                            <h3 class="text-xl font-semibold mb-2">Full Hotel</h3>
+                            <p class="text-gray-600 mb-4">Book entire hotels for large groups and events</p>
+                            <div class="text-lg font-bold text-purple-600 mb-3">Custom Pricing</div>
+                            <button
+                                class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded font-semibold transition">
+                                Get Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-xl p-6 hover:border-purple-500 transition cursor-pointer">
+                        <div class="text-center">
+                            <div class="text-4xl mb-3">🎭</div>
+                            <h3 class="text-xl font-semibold mb-2">Auditoriums</h3>
+                            <p class="text-gray-600 mb-4">Event venues for conferences, weddings, and celebrations</p>
+                            <div class="text-lg font-bold text-purple-600 mb-3">From ₹25,000/day</div>
+                            <button
+                                class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded font-semibold transition">
+                                Book Venue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-gray-50 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-4">Quick Search</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <input type="text" placeholder="Destination" class="p-3 border rounded-lg">
+                        <input type="date" placeholder="Check-in" class="p-3 border rounded-lg">
+                        <input type="date" placeholder="Check-out" class="p-3 border rounded-lg">
+                        <button
+                            class="bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-semibold transition">
+                            Search Hotels
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- UI helpers (menus, modals, scrolling) ----
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('active');
+        }
+
+        function scrollToSection(sectionId) {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openTourGuideModal() { const m = document.getElementById('tourGuideModal'); if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
+        function openBookingModal()   { const m = document.getElementById('bookingModal');   if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
+        function openHotelsModal()    { const m = document.getElementById('hotelsModal');    if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; } }
+        function closeModal(modalId)  { const m = document.getElementById(modalId);         if (m) { m.classList.add('hidden'); document.body.style.overflow = 'auto'; } }
+
+        function scrollTestimonials(direction) {
+            const container = document.getElementById('testimonial-container');
+            if (!container) return;
+            const scrollAmount = 320;
+            container.scrollBy({ left: direction === 'left' ? -scrollAmount : scrollAmount, behavior: 'smooth' });
+        }
+
+        // ---- Newsletter: submit via fetch to subscribe.jsp (graceful fallback) ----
+        async function handleNewsletter(event) {
+            event.preventDefault();
+            const form = document.getElementById('newsletter-form');
+            if (!form) return;
+            const input = document.getElementById('newsletter-email');
+            const email = input && input.value ? input.value.trim() : '';
+            if (!email) { alert('Please enter a valid email address.'); return; }
+
+            // Try to POST to subscribe.jsp (server-side JSP stub echoes back). Fallback to alert on error.
+            try {
+                const data = new URLSearchParams();
+                data.append('email', email);
+
+                const resp = await fetch('subscribe.jsp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: data.toString()
+                });
+
+                if (!resp.ok) throw new Error('Network response was not ok');
+
+                // Try to parse text response (subscribe.jsp returns a simple page)
+                const text = await resp.text();
+                alert(`Thanks! We've received your subscription for ${email}.`);
+                form.reset();
+            } catch (err) {
+                // Graceful fallback: show alert and reset
+                console.warn('Newsletter submit failed:', err);
+                alert(`Thanks! We'll note your email (${email}). (Could not reach server.)`);
+                form.reset();
+            }
+        }
+
+        // ---- Auto-scroll testimonials with pause on hover ----
+        let autoScrollInterval;
+        function startAutoScroll() {
+            const container = document.getElementById('testimonial-container');
+            if (!container) return;
+            stopAutoScroll();
+            autoScrollInterval = setInterval(() => {
+                const maxScroll = container.scrollWidth - container.clientWidth;
+                if (container.scrollLeft >= maxScroll - 1) container.scrollLeft = 0;
+                else container.scrollBy({ left: 320, behavior: 'smooth' });
+            }, 4200);
+        }
+        function stopAutoScroll() { clearInterval(autoScrollInterval); }
+        window.addEventListener('load', startAutoScroll);
+        const testimonialContainer = document.getElementById('testimonial-container');
+        if (testimonialContainer) {
+            testimonialContainer.addEventListener('mouseenter', stopAutoScroll);
+            testimonialContainer.addEventListener('mouseleave', startAutoScroll);
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function (event) {
+            const modals = ['tourGuideModal', 'bookingModal', 'hotelsModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (modal && event.target === modal) closeModal(modalId);
+            });
+        });
+
+        // Global submit handler: do not override forms with inline onsubmit
+        document.addEventListener('submit', function (event) {
+            const form = event.target;
+            if (event.defaultPrevented) return;
+            if (form && form.id === 'newsletter-form') return; // newsletter handled separately
+            if (form && form.hasAttribute && form.hasAttribute('onsubmit')) return;
+            // allow default behavior for non-demo forms; prevent only to show demo alert
+            if (form && form.querySelector && form.querySelector('button[type="submit"]')) {
+                event.preventDefault();
+                alert('Form submitted (demo). In production this would post to your server.');
+            }
+        });
+
+        // ---- IntersectionObserver reveal-on-scroll ----
+        (function () {
+            const revealSelector = '.reveal';
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.12 };
+            const observer = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        // Optionally unobserve to avoid repeated work
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions) : null;
+
+            function observeAll() {
+                const nodes = document.querySelectorAll(revealSelector);
+                nodes.forEach(n => { if (observer) observer.observe(n); else n.classList.add('revealed'); });
+            }
+
+            // Attach reveal classes to major sections/cards for a quick win
+            function attachRevealMarkers() {
+                const hero = document.querySelector('.hero-bg');
+                if (hero) hero.classList.add('reveal');
+
+                const cards = document.querySelectorAll('.card-hover');
+                cards.forEach((c, i) => { c.classList.add('reveal'); c.classList.add(`reveal-stagger-${(i%3)+1}`); });
+
+                const highlights = document.querySelectorAll('.py-16 > .max-w-6xl .text-center');
+                highlights.forEach((h, i) => { h.classList.add('reveal'); h.classList.add(`reveal-stagger-${(i%3)+1}`); });
+
+                const testimonials = document.querySelectorAll('#testimonial-container > div');
+                testimonials.forEach((t, i) => { t.classList.add('reveal'); t.style.transitionDelay = `${(i%5)*90}ms`; });
+            }
+
+            // Run on DOMContentLoaded so elements exist
+            document.addEventListener('DOMContentLoaded', function () {
+                attachRevealMarkers();
+                observeAll();
+            });
+        })();
+    </script>
+</body>
+
+</html>
+
+<!-- Chatbot assets: ensure the chatbot is available on the main page -->
+<link rel="stylesheet" href="chatbot.css">
+<script src="chatbot.js" defer></script>

@@ -1,0 +1,131 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<script>
+$(()=>{
+/*
+alert($("#ab").attr('mg'));
+$("#ab").attr("companies","successful");
+alert($("#box").prop('checked'));
+d1=$("div");
+d1.attr("id","d1");
+d1.text("i am append To div");
+$("#box").appendTo($("#ab"));
+*/
+
+/*
+$("<b>I am bold</b>").insertBefore("#ab");
+$("<b>I am bold</b>").appendTo("#ab");
+$("<b>I am bold</b>").prependTo("#ab");
+*/
+
+/*
+$("#button1").click(function(){
+$.ajax({
+"url":"servletOne",
+"method":"GET",
+//"url":"ttxx.html",
+"success":function(data,status)
+{
+alert(status);
+var k="";
+for(i=0;i<data.length;i++)
+{
+k+=data[i].code+","+data[i].title+",";
+}
+alert(k);
+},
+"statusCode":{
+404:function(){
+alert("404 Resource not found");
+},
+405:function(ee){
+alert(ee.responseText);
+},
+500:function(){
+alert("500 Internal server error");
+}
+}
+});//ajax
+});//func
+*/
+
+$(document).ready(function() {
+    // Show a loading spinner when the first AJAX request starts
+    $(document).ajaxStart(function() {
+        $("#loading-spinner").show(); // Assuming you have a loading spinner with id="loading-spinner"
+    });
+
+    // Hide the loading spinner when all AJAX requests have completed
+    $(document).ajaxStop(function() {
+        $("#loading-spinner").hide();
+    });
+
+setTimeout(5000,function(){
+
+$.ajax({
+            url: "servletOne",
+            type: "GET",
+            dataType: "json",
+            success: function(data) {
+                // Process the data
+                console.log("Data loaded:", data);
+            },
+            error: function(xhr, status, error) {
+                console.error("Error loading data:", error);
+            }
+        });
+
+});        
+});
+
+});
+</script>
+<style>
+#loading-spinner {
+    position: fixed; /* Position the spinner over the entire page */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Ensure it's on top of other content */
+}
+
+.spinner {
+    border: 8px solid #f3f3f3; /* Light grey border */
+    border-top: 8px solid #3498db; /* Blue border for the spinning part */
+    border-radius: 50%; /* Make it a circle */
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite; /* Apply the spinning animation */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+</style>
+</head>
+<body>
+<div id='ab' mg=true>
+hii i am div
+<input type='checkbox' id='box' checked='true'>
+</div>
+<button type='button' id='button1'>click me</button>\
+
+<div id="loading-spinner" style="display: none;">
+    <!-- You can use an SVG, a GIF, or CSS to create the spinner animation -->
+    <div class="spinner"></div> 
+    <p>Loading...</p>
+</div>
+
+</body>
+</html>

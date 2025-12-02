@@ -1,0 +1,72 @@
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+import okhttp3.*;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+public class GeminiServlet extends HttpServlet {
+    private static final String API_KEY = "YOUR_GEMINI_API_KEY";  // 🔑 your key
+    private static final String GEMINI_API_URL =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + API_KEY;
+
+    private final OkHttpClient client = new OkHttpClient();
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
+        resp.setContentType("application/json");
+        PrintWriter out = resp.getWriter();
+
+        // ✅ Get prompt from request (frontend form or AJAX)
+        String prompt = req.getParameter("prompt");
+        if (prompt == null || prompt.isEmpty()) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print("{\"error\":\"Missing prompt\"}");
+            return;
+        }
+
+        try {
+            // ✅ Build request body JSON
+            JSONObject jsonBody = new JSONObject();
+            JSONArray contents = new JSONArray();
+            JSONObject contentObj = new JSONObject();
+            JSONArray parts = new JSONArray();
+
+            parts.put(new JSONObject().put("text", prompt));
+            contentObj.put("parts", parts);
+            contents.put(contentObj);
+            jsonBody.put("contents", contents);
+
+            // ✅ Create request
+            RequestBody body = RequestBody.create(
+                jsonBody.toString(),
+                MediaType.get("application/json; charset=utf-8")
+            );
+
+            Request request = new Request.Builder()
+                .url(GEMINI_API_URL)
+                .post(body)
+                .build();
+
+            // ✅ Execute request
+            try (Response response = client.newCall(request).execute()) {
+                if (!response.isSuccessful()) {
+                    resp.setStatus(HttpServletResponse.SC_BAD_GATEWAY);
+                    out.print("{\"error\":\"Gemini API error: " + response.code() + "\"}");
+                    return;
+                }
+
+                // ✅ Read Gemini response
+                String responseBody = response.body().string();
+                out.print(responseBody);  // send back to frontend
+            }
+
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print("{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    }
+}

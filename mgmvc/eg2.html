@@ -1,0 +1,168 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MGMVC Timer Based</title>
+<script>
+// === Amit Library Developer (Timer-based version, no Proxy) ===
+var mgmvc = {
+  names: [],
+  model: null,
+  startup: function () {
+    var allTags = document.getElementsByTagName("*");
+
+    for (var i = 0; i < allTags.length; i++) {
+      var element = allTags[i];
+      if (element.hasAttribute("mgmvc-attribute")) {
+        var name = element.getAttribute("mgmvc-attribute");
+        var bindTo = element.getAttribute("mgmvc-bind-to") || "value";
+        mgmvc.names.push(name);
+
+        // Initialize from model → view
+        mgmvc.updateElementFromModel(element, name, bindTo);
+
+        // View → Model
+        element.addEventListener("input", function () {
+          mgmvc.updateModelFromElement(this);
+        });
+        element.addEventListener("change", function () {
+          mgmvc.updateModelFromElement(this);
+        });
+      }
+    }
+
+    // Timer sync (Model ↔ View)
+    setInterval(function () {
+      // Model → View
+      for (let name of mgmvc.names) {
+        var els = document.querySelectorAll("[mgmvc-attribute='" + name + "']");
+        for (let el of els) {
+          let bind = el.getAttribute("mgmvc-bind-to") || "value";
+          mgmvc.updateElementFromModel(el, name, bind);
+        }
+      }
+
+      // Extra: View → Model (for cursor etc.)
+      for (let el of document.querySelectorAll("[mgmvc-attribute]")) {
+        let key = el.getAttribute("mgmvc-attribute");
+        let bindTo = el.getAttribute("mgmvc-bind-to");
+        if (bindTo && (bindTo.startsWith("selection") || bindTo.startsWith("scroll"))) {
+          mgmvc.model[key] = el[bindTo];
+        }
+      }
+    }, 300);
+  },
+
+  updateModelFromElement: function (el) {
+    var key = el.getAttribute("mgmvc-attribute");
+    var bind = el.getAttribute("mgmvc-bind-to") || "value";
+
+    if (el.type === "radio") {
+      if (el.checked) mgmvc.model[key] = el.value;
+    }
+    else if (el.type === "checkbox") {
+      mgmvc.model[key] = el.checked;
+    }
+    else if (el.tagName === "SELECT" && el.multiple) {
+      mgmvc.model[key] = Array.from(el.selectedOptions).map(o => o.value);
+    }
+    else {
+      mgmvc.model[key] = el[bind];
+    }
+  },
+
+  updateElementFromModel: function (el, key, bind) {
+    if (!mgmvc.model.hasOwnProperty(key)) return;
+    var val = mgmvc.model[key];
+
+    if (el.type === "radio") {
+      el.checked = (el.value === val);
+    }
+    else if (el.type === "checkbox") {
+      el.checked = !!val;
+    }
+    else if (el.tagName === "SELECT" && el.multiple) {
+      for (let opt of el.options) opt.selected = val.includes(opt.value);
+    }
+    else {
+      el[bind] = val;
+    }
+  }
+};
+</script>
+
+<script>
+// === Bobby Library User ===
+var ds = {
+  num: 0,
+  gender: "",
+  agree: false,
+  country: "India",
+  hobbies: [],
+  desc: "",
+  cursorPos: 0
+};
+
+window.addEventListener("load", function () {
+  mgmvc.model = ds;
+  mgmvc.startup();
+});
+
+function fact() {
+  var nn = parseInt(ds.num);
+  if (isNaN(nn) || nn < 0) return alert("Enter valid number");
+  var ans = 1;
+  for (var i = 1; i <= nn; i++) ans *= i;
+  alert("Factorial = " + ans);
+  ds.num = 0;
+}
+</script>
+</head>
+
+<body style="font-family:sans-serif">
+<div style="border:1px groove green;width:320px;padding:10px;margin:20px">
+  <h3>Factorial Calculator</h3>
+  Num: <input type='number' mgmvc-attribute="num"><br><br>
+  <button onclick='fact()'>Factorial</button>
+  <hr>
+
+  <h3>Radio (Gender)</h3>
+  <label><input type="radio" name="gender" value="M" mgmvc-attribute="gender"> Male</label><br>
+  <label><input type="radio" name="gender" value="F" mgmvc-attribute="gender"> Female</label><br>
+  <p>Selected: <span id="gshow"></span></p>
+
+  <h3>Checkbox</h3>
+  <label><input type="checkbox" mgmvc-attribute="agree" mgmvc-bind-to="checked"> I Agree</label><br>
+
+  <h3>ComboBox (Single Select)</h3>
+  <select mgmvc-attribute="country">
+    <option>India</option>
+    <option>USA</option>
+    <option>Japan</option>
+    <option>Germany</option>
+  </select><br>
+
+  <h3>Multi Select ComboBox</h3>
+  <select multiple size="4" mgmvc-attribute="hobbies">
+    <option>Reading</option>
+    <option>Music</option>
+    <option>Traveling</option>
+    <option>Gaming</option>
+  </select>
+
+  <h3>Text Area</h3>
+  <textarea mgmvc-attribute="desc"></textarea>
+
+  <h3>Cursor Position Tracker</h3>
+  <input type="text" mgmvc-attribute="cursorPos" mgmvc-bind-to="selectionStart">
+  <p>Cursor position auto-updates every 300ms</p>
+</div>
+
+<script>
+// Just to show live updates in span
+setInterval(() => {
+  document.getElementById("gshow").innerText = ds.gender;
+}, 300);
+</script>
+</body>
+</html>

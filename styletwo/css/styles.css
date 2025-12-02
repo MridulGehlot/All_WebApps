@@ -1,0 +1,62 @@
+.error
+{
+color:red;
+}
+.main-container
+{
+width:90vw;
+height:auto;
+border:1px solid black;
+}
+.header
+{
+margin:5px;
+width:90vw;
+height:auto;
+border:1px solid black;
+}
+.logo
+{
+float:left;
+height:90px;
+}
+.brand-name
+{
+margin-top:20px;
+margin-bottom:20px;
+margin-left:20px;
+font-size:20pt;
+}
+.content
+{
+border:1px solid white;
+width:98vw;
+height:auto;
+margin:5px;
+}
+.content-left-panel
+{
+border:1px solid black;
+float:left;
+height:60vh;
+margin:5px;
+padding:5px;
+}
+.content-right-panel
+{
+border:1px solid black;
+width:80%;
+height:60vh;
+margin-left:105px;
+margin-right:5px;
+margin-top:5px;
+margin-bottom:5px;
+padding:5px;
+overflow:scroll;
+}
+.footer
+{
+border:1px solid white;
+margin:5px;
+height:auto;
+}

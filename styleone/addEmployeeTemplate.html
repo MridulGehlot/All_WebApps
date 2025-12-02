@@ -1,0 +1,209 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta chraset='utf-8'>
+<title>HR Application</title>
+<script>
+function cancelAddition()
+{
+document.getElementById('cancelAdditionForm').submit();
+}
+function validate(frm)
+{
+var firstFieldToFocus=null;
+var valid=true;
+var name=frm.name.value.trim();
+var error=document.getElementById('nameErrorSection');
+error.innerHTML="";
+if(name.length==0)
+{
+error.innerHTML='Title Required';
+firstFieldToFocus=frm.name;
+valid=false;
+}
+var designationCode=frm.designationCode.value;
+error=document.getElementById('designationCodeErrorSection');
+error.innerHTML="";
+if(designationCode==-1)
+{
+error.innerHTML='Select a Designation';
+if(firstFieldToFocus==null)firstFieldToFocus=frm.designationCode;
+valid=false;
+}
+var dateOfBirth=frm.dateOfBirth.value;
+error=document.getElementById('dateOfBirthErrorSection');
+error.innerHTML="";
+if(dateOfBirth.length==0)
+{
+error.innerHTML='Mention Date Of Birth';
+if(firstFieldToFocus==null)firstFieldToFocus=frm.dateOfBirth;
+valid=false;
+}
+var gender=frm.gender.value;
+error=document.getElementById('genderErrorSection');
+error.innerHTML="";
+if(gender!='M' && gender!='F')
+{
+error.innerHTML='Mention Gender';
+valid=false;
+}
+var basicSalary=frm.basicSalary.value.trim();
+error=document.getElementById('basicSalaryErrorSection');
+error.innerHTML="";
+if(basicSalary.length==0)
+{
+error.innerHTML='Required';
+if(firstFieldToFocus==null)firstFieldToFocus=frm.basicSalary;
+valid=false;
+}
+else
+{
+var arr='0123456789.';
+var e=0;
+var checkDot=true;
+while(e<basicSalary.length)
+{
+if(arr.indexOf(basicSalary.charAt(e))==-1)
+{
+error.innerHTML='Invalid Digit';
+if(firstFieldToFocus==null)firstFieldToFocus=frm.basicSalary;
+valid=false;
+checkDot=false;
+}
+e++;
+}
+if(checkDot)
+{
+var dot=basicSalary.indexOf('.');
+if(dot!=-1)
+{
+var ll=basicSalary.length-dot;
+if(ll>3)
+{
+error.innerHTML='Invalid Digit';
+if(firstFieldToFocus==null)firstFieldToFocus=frm.basicSalary;
+valid=false;
+}
+}
+}
+}
+var panNumber=frm.panNumber.value.trim();
+error=document.getElementById('panNumberErrorSection');
+error.innerHTML="";
+if(panNumber.length==0)
+{
+error.innerHTML='Required';
+if(firstFieldToFocus==null)firstFieldToFocus=frm.panNumber;
+valid=false;
+}
+var aadharCardNumber=frm.aadharCardNumber.value.trim();
+error=document.getElementById('aadharCardNumberErrorSection');
+error.innerHTML="";
+if(aadharCardNumber.length==0)
+{
+error.innerHTML='Required';
+if(firstFieldToFocus==null)firstFieldToFocus=frm.aadharCardNumber;
+valid=false;
+}
+if(firstFieldToFocus!=null)firstFieldToFocus.focus();
+return valid;
+}
+</script>
+</head>
+<body>
+<!-- Main Container Starts Here -->
+<div style='widht:90vw;height:auto;border:1px solid black'>
+<!-- Header Start-->
+<div style='margin:5px;widht:90vw;height:auto;border:1px solid black'>
+<img src='/styleone/images/logo.png' style='float:left;height:90px'>
+<div style='margin-top:20px;margin-bottom:20px;margin-left:20px;font-size:20pt;'>
+<h3>MG Companies</h3>
+</div>
+</div> <!-- Header End-->
+<!-- Container Section Starts Here -->
+<div style='border:1px solid white;width:98vw;height:auto;margin:5px;'>
+
+<!-- Left Panel Start -->
+<div style='border:1px solid black;float:left;height:60vh;margin:5px;padding:5px;'>
+<a href='/styleone/designationsView'>Designations</a><br>
+<a href='/styleone/employeesView'>Employees</a><br><br>
+<a href='/styleone/index.html'>Home</a>
+</div>
+<!-- Left Panel End -->
+
+<!-- Right Panel Start -->
+<div style='border:1px solid black;height:60vh;margin-left:105px;margin-right:5px;margin-top:5px;margin-bottom:5px;padding:5px;'>
+<h1>Employee (ADD Module)</h1>
+<form action='/styleone/addEmployee' onsubmit='return validate(this)'>
+<table border='0'>
+<tr>
+<td>Name</td>
+<td><input type='text' id='name' name='name' maxlength='50' size='51' value='Mridul Gehlot'>
+<span id='nameErrorSection' style='color:red'></span></td>
+</tr>
+<tr>
+<td>Designation</td>
+<td>
+<select id='designationCode' name='designationCode'>
+<option value='-1'>&lt;Select Designation&gt;</option>
+<option value='1'>Manager</option>
+<option value='2'>Clerk</option>
+<option value='3'>Sweeper</option>
+</select>
+<span id='designationCodeErrorSection' style='color:red'></span>
+</td>
+</tr>
+<tr>
+<td>Date Of Birth</td>
+<td><input type='date' id='dateOfBirth' name='dateOfBirth' value='2005-01-27'>
+<span id='dateOfBirthErrorSection' style='color:red'></span></td>
+</tr>
+<tr>
+<td>Gender</td>
+<td><input type='radio' id='male' name='gender' value='M'>Male
+<input type='radio' id='female' name='gender' value='F'>Female
+<span id='genderErrorSection' style='color:red'></span></td>
+</tr>
+<tr>
+<td>Indian ?</td>
+<td><input type='checkbox' id='isIndian' name='isIndian'>
+</td>
+</tr>
+<tr>
+<td>Basic Salary</td>
+<td><input type='text' id='basicSalary' name='basicSalary' style='text-align:right;' maxlength='12' size='13'>
+<span id='basicSalaryErrorSection' style='color:red'></span></td>
+</tr>
+<tr>
+<td>PAN Number</td>
+<td><input type='text' id='panNumber' name='panNumber' maxlength='15' size='16'>
+<span id='panNumberErrorSection' style='color:red'></span></td>
+</tr>
+<tr>
+<td>Aadhar Card Number</td>
+<td><input type='text' id='aadharCardNumber' name='aadharCardNumber' maxlength='15' size='16'>
+<span id='aadharCardNumberErrorSection' style='color:red'></span></td>
+</tr>
+<tr colspan='2'>
+<td>
+<button type='submit'>Add</button>&nbsp;&nbsp;&nbsp;&nbsp;
+<button type='button' onclick='cancelAddition()'>Cancel</button>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<form id='cancelAdditionForm' action='/styleone/designationsView'>
+</form>
+<!-- Right Panel End -->
+
+</div> <!-- Container Ends Here -->
+<!-- Footer Starts Here -->
+<div style='border:1px solid white;margin:5px;height:auto;'>
+<center>
+<h3>&copy MGCompanies 2025</h3>
+</center>
+</div> <!-- Footer Ends Here -->
+</div> <!-- Main Container ends Here -->
+</body>
+</html>

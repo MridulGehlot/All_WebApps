@@ -1,0 +1,65 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<style>
+.somestyle
+{
+color:blue;
+font-size:20pt;
+font-weight:bold;
+}
+</style>
+<script>
+$(()=>{
+$("#button1").click(function(ev){
+alert($("#d1").css("font-size"));
+alert($("#d1").css("color"));
+alert($("#d1").css("font-family"));
+$("#d1").css("font-family","Verdana");
+});
+var d2State=1;
+$("#button2").click(function(ev){
+/*
+if(d2State)
+{
+//$("#d2").hide('slow');
+//$("#d2").fadeOut('slow');
+//$("#d2").slideUp('slow');
+$("#d2").hide();
+}
+else
+{
+//$("#d2").show('slow');
+//$("#d2").fadeIn('slow');
+//$("#d2").slideDown('slow');
+$("#d2").show();
+}
+d2State=!d2State;
+*/
+$("#d2").fadeToggle(5000);
+//$("#d2").slideToggle('slow');
+//$("#d2").show(5000);
+});
+});
+</script>
+</head>
+<body>
+<div id='d1' class='somestyle'>
+Cool This is a Div<br>
+I am Parent DIV
+</div>
+<div id='d2'>
+Hello i am inner DIV<br>
+Hello i am inner DIV<br>
+Hello i am inner DIV<br>
+Hello i am inner DIV<br>
+Hello i am inner DIV<br>
+Hello i am inner DIV<br>
+</div>
+<button type='button' id='button1'>Click Me(1)</button>
+<button type='button' id='button2'>Click Me(2)</button>
+</body>
+</html>

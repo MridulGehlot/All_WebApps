@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>AJAX Examples</title>
+<script src='jquery/jquery.js'></script>
+<script>
+function getDesignation()
+{
+var titleSpan=$("#designation");
+titleSpan.html("");
+var code=$("#designationCode").val();
+$.ajax({
+"url":"servletTwo",
+"method":"GET",
+"data":{
+"code":code
+},
+"success":function(data)
+{
+if(data=="INVALID") alert('Invalid Designation code');
+else titleSpan.html(data.title);
+}
+});
+}
+</script>
+</head>
+<body>
+<h1>Get Type Request (with data)</h1>
+Designation Code <input type='text' id='designationCode'><br>
+<button type='button' onclick='getDesignation()'>Get Designation</button>
+<br>
+<div id='designation'></div>
+<br>
+<a href='index.html'>Home</a>
+</body>
+</html>

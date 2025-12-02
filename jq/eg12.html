@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery.js'></script>
+<script>
+function submitEnquiry()
+{
+var firstName=$("#firstName").val();
+var lastName=$("#lastName").val();
+var age=$("#age").val();
+var details=$("#details");
+details.html("");
+$.ajax({
+"url":"servletThreeJSON",
+"method":"POST",
+"data":JSON.stringify({
+"firstName":firstName,
+"lastName":lastName,
+"age":age
+}),
+"dataType":"text",
+"success":function(responseData){
+alert(responseData);
+var splits=responseData.split(",");
+details.html("First Name - "+splits[0]+" ,Last Name - "+splits[1]+" ,Age - "+splits[2]);
+},
+"failure":function(){
+alert("someProblem");
+},
+});
+}
+</script>
+</head>
+<body>
+<h1>Post Type Request</h1>
+First Name <input type='text' id='firstName'><br>
+Last Name <input type='text' id='lastName'><br>
+Age <input type='text' id='age'><br>
+<button type='button' onclick='submitEnquiry()'>Enquire</button>
+<br>
+<div id='details'></div>
+<br>
+<a href='index.html'>Home</a>
+</body>
+</html>

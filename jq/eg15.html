@@ -1,0 +1,25 @@
+<!DOCTYPE HTML>
+<html>
+<meta charset='utf-8'>
+<head>
+<title>JQuery DOM</title>
+<script src='jquery/jquery.js'></script>
+<script>
+$(()=>{
+/*
+var k=$("#d1 p").clone();
+$(k).appendTo("#d1");
+*/
+var k=$("#d1 p").wrapAll("<span></span>");
+$("#d1 p:eq(0)").replaceWith(k);
+});
+</script>
+</head>
+<body>
+<div id='d1'>
+<p>Hello i am a para1111</p>
+<p>Hello i am a para2222</p>
+<p>Hello i am a para3333</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,342 @@
+package com.mg.hr.servlets;
+import com.mg.hr.dl.*;
+import com.mg.hr.dl.exceptions.*;
+import java.io.*;
+import java.util.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.text.*;
+import java.math.*;
+public class UpdateEmployee extends HttpServlet
+{
+public void doGet(HttpServletRequest request,HttpServletResponse response)
+{
+PrintWriter pw=null;
+try
+{
+String title=null;
+pw=response.getWriter();
+response.setContentType("text/html");
+
+String employeeId=request.getParameter("employeeId");
+String name=request.getParameter("name");
+int designationCode=Integer.parseInt(request.getParameter("designationCode"));
+SimpleDateFormat sdf=new SimpleDateFormat("yyyy-MM-dd");
+Date dateOfBirth=null;
+try
+{
+dateOfBirth=sdf.parse(request.getParameter("dateOfBirth"));
+}catch(Exception dateException)
+{
+System.out.println(dateException.getMessage());
+}
+String gender=request.getParameter("gender");
+String isIndianString=request.getParameter("isIndian");
+boolean isIndian=false;
+if(isIndianString!=null) isIndian=true;
+BigDecimal basicSalary=new BigDecimal(request.getParameter("basicSalary"));
+String panNumber=request.getParameter("panNumber");
+String aadharCardNumber=request.getParameter("aadharCardNumber");
+
+EmployeeDTO employeeDTO=new EmployeeDTO();
+employeeDTO.setEmployeeId(employeeId);
+employeeDTO.setName(name);
+employeeDTO.setDesignationCode(designationCode);
+employeeDTO.setDateOfBirth(dateOfBirth);
+employeeDTO.setGender(gender);
+employeeDTO.setIsIndian(isIndian);
+employeeDTO.setBasicSalary(basicSalary);
+employeeDTO.setPANNumber(panNumber);
+employeeDTO.setAadharCardNumber(aadharCardNumber);
+
+EmployeeDAO employeeDAO=new EmployeeDAO();
+employeeDAO.update(employeeDTO);
+
+pw.println("<!DOCTYPE HTML>");
+pw.println("<html>");
+pw.println("<head>");
+pw.println("<meta chraset='utf-8'>");
+pw.println("<title>HR Application</title>");
+pw.println("</head>");
+pw.println("<body>");
+pw.println("<!-- Main Container Starts Here -->");
+pw.println("<div style='widht:90vw;height:auto;border:1px solid black'>");
+pw.println("<!-- Header Start-->");
+pw.println("<div style='margin:5px;widht:90vw;height:auto;border:1px solid black'>");
+pw.println("<img src='/styleone/images/logo.png' style='float:left;height:90px'>");
+pw.println("<div style='margin-top:20px;margin-bottom:20px;margin-left:20px;font-size:20pt;'>");
+pw.println("<h3>MG Companies</h3>");
+pw.println("</div>");
+pw.println("</div> <!-- Header End-->");
+pw.println("<!-- Container Section Starts Here -->");
+pw.println("<div style='border:1px solid white;width:98vw;height:auto;margin:5px;'>");
+pw.println("<!-- Left Panel Start -->");
+pw.println("<div style='border:1px solid black;float:left;height:60vh;margin:5px;padding:5px;'>");
+pw.println("<a href='/styleone/designationsView'>Designations</a><br>");
+pw.println("<a href='/styleone/employeesView'>Employees</a>");
+pw.println("</div>");
+pw.println("<!-- Left Panel End -->");
+pw.println("<!-- Right Panel Start -->");
+pw.println("<div style='border:1px solid black;height:60vh;margin-left:105px;margin-right:5px;margin-top:5px;margin-bottom:5px;padding:5px;'>");
+pw.println("<h1>Employee Updated</h1>");
+pw.println("<form action='/styleone/employeesView'>");
+pw.println("<button type='submit'>Ok</button>");
+pw.println("</form>");
+pw.println("</div>");
+pw.println("<!-- Right Panel End -->");
+pw.println("</div> <!-- Container Ends Here -->");
+pw.println("<!-- Footer Starts Here -->");
+pw.println("<div style='border:1px solid white;margin:5px;height:auto;'>");
+pw.println("<center>");
+pw.println("<h3>&copy MGCompanies 2025</h3>");
+pw.println("</center>");
+pw.println("</div> <!-- Footer Ends Here -->");
+pw.println("</div> <!-- Main Container ends Here -->");
+pw.println("</body>");
+pw.println("</html>");
+
+}catch(Exception e)
+{
+System.out.println(e); //remove after testing
+//send back edit designation
+List<DesignationDTO> designations=null;
+String employeeId=null;
+EmployeeDTO employeeDTO=null;
+try
+{
+designations=new DesignationDAO().getAll();
+employeeId=request.getParameter("employeeId");
+employeeDTO=new EmployeeDAO().getByEmployeeId(employeeId);
+}catch(Exception ee)
+{
+System.out.println(ee); //remove after testing
+}
+pw.println("<!DOCTYPE HTML>");
+pw.println("<html>");
+pw.println("<head>");
+pw.println("<meta chraset='utf-8'>");
+pw.println("<title>HR Application</title>");
+pw.println("<script>");
+pw.println("function cancelUpdation()");
+pw.println("{");
+pw.println("document.getElementById('cancelUpdationForm').submit();");
+pw.println("}");
+pw.println("function validate(frm)");
+pw.println("{");
+pw.println("var firstFieldToFocus=null;");
+pw.println("var valid=true;");
+pw.println("var name=frm.name.value.trim();");
+pw.println("var error=document.getElementById('nameErrorSection');");
+pw.println("error.innerHTML=\"\";");
+pw.println("if(name.length==0)");
+pw.println("{");
+pw.println("error.innerHTML='Title Required';");
+pw.println("firstFieldToFocus=frm.name;");
+pw.println("valid=false;");
+pw.println("}");
+pw.println("var designationCode=frm.designationCode.value;");
+pw.println("error=document.getElementById('designationCodeErrorSection');");
+pw.println("error.innerHTML=\"\";");
+pw.println("if(designationCode==-1)");
+pw.println("{");
+pw.println("error.innerHTML='Select a Designation';");
+pw.println("if(firstFieldToFocus==null)firstFieldToFocus=frm.designationCode;");
+pw.println("valid=false;");
+pw.println("}");
+pw.println("var dateOfBirth=frm.dateOfBirth.value;");
+pw.println("error=document.getElementById('dateOfBirthErrorSection');");
+pw.println("error.innerHTML=\"\";");
+pw.println("if(dateOfBirth.length==0)");
+pw.println("{");
+pw.println("error.innerHTML='Mention Date Of Birth';");
+pw.println("if(firstFieldToFocus==null)firstFieldToFocus=frm.dateOfBirth;");
+pw.println("valid=false;");
+pw.println("}");
+pw.println("var gender=frm.gender.value;");
+pw.println("error=document.getElementById('genderErrorSection');");
+pw.println("error.innerHTML=\"\";");
+pw.println("if(gender!='M' && gender!='F')");
+pw.println("{");
+pw.println("error.innerHTML='Mention Gender';");
+pw.println("valid=false;");
+pw.println("}");
+pw.println("var basicSalary=frm.basicSalary.value.trim();");
+pw.println("error=document.getElementById('basicSalaryErrorSection');");
+pw.println("error.innerHTML=\"\";");
+pw.println("if(basicSalary.length==0)");
+pw.println("{");
+pw.println("error.innerHTML='Required';");
+pw.println("if(firstFieldToFocus==null)firstFieldToFocus=frm.basicSalary;");
+pw.println("valid=false;");
+pw.println("}");
+pw.println("else");
+pw.println("{");
+pw.println("var arr='0123456789.';");
+pw.println("var e=0;");
+pw.println("var checkDot=true;");
+pw.println("while(e<basicSalary.length)");
+pw.println("{");
+pw.println("if(arr.indexOf(basicSalary.charAt(e))==-1)");
+pw.println("{");
+pw.println("error.innerHTML='Invalid Digit';");
+pw.println("if(firstFieldToFocus==null)firstFieldToFocus=frm.basicSalary;");
+pw.println("valid=false;");
+pw.println("checkDot=false;");
+pw.println("}");
+pw.println("e++;");
+pw.println("}");
+pw.println("if(checkDot)");
+pw.println("{");
+pw.println("var dot=basicSalary.indexOf('.');");
+pw.println("if(dot!=-1)");
+pw.println("{");
+pw.println("var ll=basicSalary.length-dot;");
+pw.println("if(ll>3)");
+pw.println("{");
+pw.println("error.innerHTML='Invalid Digit';");
+pw.println("if(firstFieldToFocus==null)firstFieldToFocus=frm.basicSalary;");
+pw.println("valid=false;");
+pw.println("}");
+pw.println("}");
+pw.println("}");
+pw.println("}");
+pw.println("var panNumber=frm.panNumber.value.trim();");
+pw.println("error=document.getElementById('panNumberErrorSection');");
+pw.println("error.innerHTML=\"\";");
+pw.println("if(panNumber.length==0)");
+pw.println("{");
+pw.println("error.innerHTML='Required';");
+pw.println("if(firstFieldToFocus==null)firstFieldToFocus=frm.panNumber;");
+pw.println("valid=false;");
+pw.println("}");
+pw.println("var aadharCardNumber=frm.aadharCardNumber.value.trim();");
+pw.println("error=document.getElementById('aadharCardNumberErrorSection');");
+pw.println("error.innerHTML=\"\";");
+pw.println("if(aadharCardNumber.length==0)");
+pw.println("{");
+pw.println("error.innerHTML='Required';");
+pw.println("if(firstFieldToFocus==null)firstFieldToFocus=frm.aadharCardNumber;");
+pw.println("valid=false;");
+pw.println("}");
+pw.println("if(firstFieldToFocus!=null)firstFieldToFocus.focus();");
+pw.println("return valid;");
+pw.println("}");
+pw.println("</script>");
+pw.println("</head>");
+pw.println("<body>");
+pw.println("<!-- Main Container Starts Here -->");
+pw.println("<div style='widht:90vw;height:auto;border:1px solid black'>");
+pw.println("<!-- Header Start-->");
+pw.println("<div style='margin:5px;widht:90vw;height:auto;border:1px solid black'>");
+pw.println("<img src='/styleone/images/logo.png' style='float:left;height:90px'>");
+pw.println("<div style='margin-top:20px;margin-bottom:20px;margin-left:20px;font-size:20pt;'>");
+pw.println("<h3>MG Companies</h3>");
+pw.println("</div>");
+pw.println("</div> <!-- Header End-->");
+pw.println("<!-- Container Section Starts Here -->");
+pw.println("<div style='border:1px solid white;width:98vw;height:auto;margin:5px;'>");
+pw.println("");
+pw.println("<!-- Left Panel Start -->");
+pw.println("<div style='border:1px solid black;float:left;height:60vh;margin:5px;padding:5px;'>");
+pw.println("<a href='/styleone/designationsView'>Designations</a><br>");
+pw.println("<a href='/styleone/employeesView'>Employees</a><br><br>");
+pw.println("<a href='/styleone/index.html'>Home</a>");
+pw.println("</div>");
+pw.println("<!-- Left Panel End -->");
+pw.println("");
+pw.println("<!-- Right Panel Start -->");
+pw.println("<div style='border:1px solid black;height:60vh;margin-left:105px;margin-right:5px;margin-top:5px;margin-bottom:5px;padding:5px;'>");
+pw.println("<h1>Employee (Edit Module)</h1>");
+pw.println("<h4 style='color:red'>"+e.getMessage()+"</h4>");
+pw.println("<form method='post' action='/styleone/updateEmployee' onsubmit='return validate(this)'>");
+pw.println("<input type='hidden' id='employeeId' name='employeeId' value='"+employeeId+"'>");
+pw.println("<table border='0'>");
+pw.println("<tr>");
+pw.println("<td>Name</td>");
+pw.println("<td><input type='text' id='name' name='name' maxlength='50' size='51' value="+employeeDTO.getName()+">");
+pw.println("<span id='nameErrorSection' style='color:red'></span></td>");
+pw.println("</tr>");
+pw.println("<tr>");
+pw.println("<td>Designation</td>");
+pw.println("<td>");
+pw.println("<select id='designationCode' name='designationCode'>");
+pw.println("<option value='-1'>&lt;Select Designation&gt;</option>");
+for(DesignationDTO dd:designations)
+{
+if(dd.getCode()==employeeDTO.getDesignationCode()) pw.println("<option selected value='"+dd.getCode()+"'>"+dd.getTitle()+"</option>");
+else pw.println("<option value='"+dd.getCode()+"'>"+dd.getTitle()+"</option>");
+}
+pw.println("</select>");
+pw.println("<span id='designationCodeErrorSection' style='color:red'></span>");
+pw.println("</td>");
+pw.println("</tr>");
+pw.println("<tr>");
+pw.println("<td>Date Of Birth</td>");
+SimpleDateFormat sdf=new SimpleDateFormat("dd/MM/yyyy");
+pw.println("<td><input type='date' id='dateOfBirth' name='dateOfBirth' value='"+sdf.format(employeeDTO.getDateOfBirth())+"'>");
+pw.println("<span id='dateOfBirthErrorSection' style='color:red'></span></td>");
+pw.println("</tr>");
+pw.println("<tr>");
+pw.println("<td>Gender</td>");
+if(employeeDTO.getGender().equals("M"))
+{
+pw.println("<td><input checked type='radio' id='male' name='gender' value='M'>Male");
+pw.println("<input type='radio' id='female' name='gender' value='F'>Female");
+}
+else
+{
+pw.println("<td><input type='radio' id='male' name='gender' value='M'>Male");
+pw.println("<input checked type='radio' id='female' name='gender' value='F'>Female");
+}
+pw.println("<span id='genderErrorSection' style='color:red'></span></td>");
+pw.println("</tr>");
+pw.println("<tr>");
+pw.println("<td>Indian ?</td>");
+if(employeeDTO.getIsIndian()) pw.println("<td><input checked type='checkbox' id='isIndian' name='isIndian'>");
+else pw.println("<td><input type='checkbox' id='isIndian' name='isIndian'>");
+pw.println("</td>");
+pw.println("</tr>");
+pw.println("<tr>");
+pw.println("<td>Basic Salary</td>");
+pw.println("<td><input type='text' id='basicSalary' name='basicSalary' style='text-align:right;' maxlength='12' size='13' value='"+employeeDTO.getBasicSalary().toPlainString()+"'>");
+pw.println("<span id='basicSalaryErrorSection' style='color:red'></span></td>");
+pw.println("</tr>");
+pw.println("<tr>");
+pw.println("<td>PAN Number</td>");
+pw.println("<td><input type='text' id='panNumber' name='panNumber' maxlength='15' size='16' value='"+employeeDTO.getPANNumber()+"'>");
+pw.println("<span id='panNumberErrorSection' style='color:red'></span></td>");
+pw.println("</tr>");
+pw.println("<tr>");
+pw.println("<td>Aadhar Card Number</td>");
+pw.println("<td><input type='text' id='aadharCardNumber' name='aadharCardNumber' maxlength='15' size='16' value='"+employeeDTO.getAadharCardNumber()+"'>");
+pw.println("<span id='aadharCardNumberErrorSection' style='color:red'></span></td>");
+pw.println("</tr>");
+pw.println("<tr colspan='2'>");
+pw.println("<td>");
+pw.println("<button type='submit'>Add</button>&nbsp;&nbsp;&nbsp;&nbsp;");
+pw.println("<button type='button' onclick='cancelUpdation()'>Cancel</button>");
+pw.println("</td>");
+pw.println("</tr>");
+pw.println("</table>");
+pw.println("</form>");
+pw.println("</div>");
+pw.println("<form id='cancelUpdationForm' action='/styleone/employeesView'>");
+pw.println("</form>");
+pw.println("<!-- Right Panel End -->");
+pw.println("</div> <!-- Container Ends Here -->");
+pw.println("<!-- Footer Starts Here -->");
+pw.println("<div style='border:1px solid white;margin:5px;height:auto;'>");
+pw.println("<center>");
+pw.println("<h3>&copy MGCompanies 2025</h3>");
+pw.println("</center>");
+pw.println("</div> <!-- Footer Ends Here -->");
+pw.println("</div> <!-- Main Container ends Here -->");
+pw.println("</body>");
+pw.println("</html>");
+}
+}
+public void doPost(HttpServletRequest request,HttpServletResponse response)
+{
+doGet(request,response);
+}
+}

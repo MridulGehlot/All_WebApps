@@ -1,0 +1,159 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>MGMVC</title>
+<script>
+//Amit Library Developer
+var mgmvc={
+"model":null,
+"controller":null,
+"modes":[],
+"elems":[],
+"startup":function(){
+var allTags=document.getElementsByTagName("*");
+for(var i=0;i<allTags.length;i++)
+{
+if(allTags[i].hasAttribute("mgmvc-attribute"))
+{
+(function(){
+var element=allTags[i];
+var name=element.getAttribute("mgmvc-attribute");
+var bindTo=element.getAttribute("mgmvc-bindTo");
+mgmvc.elems.push({
+"name":name,
+"tag":element
+});
+if(mgmvc.model[name]!==undefined)
+{
+if(element.type==="radio") 
+{
+if(mgmvc.model[name]==element.value) element.checked=true;
+else element.checked=false;
+}
+else if(element.type==="selectedOptions")
+{
+for(let opt of element.options)
+{
+opt.selected=mgmvc.model[name].includes(opt.value);
+}
+}
+else if(element.type==="checkbox")
+{
+if(mgmvc.model[name]) element.checked=true;
+else element.checked=false;
+}
+else element.value=mgmvc.model[name];
+
+element.addEventListener("input",function(){
+if(this.type==="radio") 
+{
+mgmvc.model[name]=this.value;
+}
+else if(element.type==="selectedOptions")
+{
+mgmvc.model[name]=this.value;
+}
+else if(element.type==="checkbox")
+{
+mgmvc.model[name]=this.checked;
+}
+else if(bindTo && (bindTo.startsWith("selection") || bindTo.startsWith("scroll")))
+{
+mgmvc.model[name]=element[bindTo];
+}
+else mgmvc.model[name]=this.value;
+});
+
+
+// **--- Add the event listener for cursor tracking here ---**
+if (element.tagName === "TEXTAREA" && name === "cursor") {
+    const trackCursor = () => {
+        mgmvc.model[name] = element.selectionStart;
+    };
+    element.addEventListener("keyup", trackCursor);
+    element.addEventListener("mouseup", trackCursor);
+    element.addEventListener("focus", trackCursor);
+}
+
+}//if unbdefined ends
+})(); //IIFE
+}//if tag is present
+
+if(allTags[i].hasAttribute("mgmvc-mode"))
+{
+var element=allTags[i];
+var name=element.getAttribute("mgmvc-mode");
+mgmvc.modes.push({
+"modeName":name,
+"modeElement":element
+});
+}
+
+if(allTags[i].hasAttribute("mgmvc-click"))
+{
+(function(){
+var element=allTags[i];
+var methodName=element.getAttribute("mgmvc-click");
+element.addEventListener("click",function(){
+mgmvc.controller[methodName]();
+});
+})();
+}
+
+}//for loop ends here
+mgmvc.setViews();
+},//function ends
+"setViews":function()
+{
+for(var i=0;i<mgmvc.modes.length;i++)
+{
+var mode=mgmvc.modes[i];
+if(mode.modeName!==mgmvc.model.mode) mode.modeElement.remove();
+else document.body.appendChild(mode.modeElement);
+}
+}
+};
+</script>
+<script>
+//Bobby Library User
+window.addEventListener("load",function(){
+var c=new CustomerManager();
+mgmvc.controller=c;
+mgmvc.model=c.ds;
+mgmvc.startup();
+});
+class CustomerManager
+{
+ds={
+"mode":"Add"
+};
+add()
+{
+alert("add function");
+}
+update()
+{
+alert("update function");
+}
+}
+</script>
+</head>
+<body>
+<div mgmvc-mode="Add">
+I Am Add Module
+<br>
+<button mgmvc-click="add">add</button>
+<br><button mgmvc-click="update">update</button>
+</div>
+<div mgmvc-mode="Update">
+I Am Update Module
+</div>
+<div mgmvc-mode="Delete">
+I Am Delete Module
+</div>
+<div mgmvc-mode="View">
+I Am View Module
+</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta chraset='utf-8'>
+<title>HR Application</title>
+<link rel='stylesheet' type='text/css' href='/stylethree/css/styles.css'>
+<script src='/stylethree/js/EmployeesMain.js'></script>
+<script src='/stylethree/js/Employee.js'></script>
+</head>
+<body>
+<!-- Main Container Starts Here -->
+<div class='main-container'>
+<!-- Header Start-->
+<div class='header'>
+<img src='/stylethree/images/logo.png' class='logo'>
+<div class='brand-name'>
+<h3>MG Companies</h3>
+</div>
+</div> <!-- Header End-->
+<!-- Container Section Starts Here -->
+<div class='content'>
+
+<!-- Left Panel Start -->
+<div class='content-left-panel'>
+<a href='/stylethree/Designations.html'>Designations</a><br>
+<b>Employees</b><br><br>
+<a href='/stylethree/index.jsp'>Home</a>
+</div>
+<!-- Left Panel End -->
+
+<!-- Right Panel Start -->
+<div class='content-right-panel' id='content-right-panel'>
+<h1>Employees</h1>
+<div style='border:1px solid black;height:25vh;margin-left:5px;margin-right:5px;margin-top:2px;margin-bottom:5px;padding:5px;overflow:scroll;'>
+
+<table border='1' style='width:50vw;' id='employeeGridTable'>
+<thead>
+<tr>
+<td colspan='6' style='text-align:right;'><button type='button' onclick='getEmployeeAddForm()'>Add New Employee</button></td>
+</tr>
+<tr>
+<th>S.No.</th>
+<th>Id.</th>
+<th>Name</th>
+<th>Designation</th>
+<th>Edit</th>
+<th>Delete</th>
+</tr>
+</thead>
+<tbody>
+<tr style='cursor:pointer' >
+<td style='text-align:right;' placeHolderId='serialNumber'>1</td>
+<td placeHolderId='employeeId'>${employeeBean.employeeId}</td>
+<td placeHolderId='name'>${employeeBean.name}</td>
+<td placeHolderId='designation'>${employeeBean.designation}</td>
+<td style='text-align:center;' placeHolderId='editOption'></td>
+<td style='text-align:center;' placeHolderId='deleteOption'></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style='border:1px solid Black;height:auto;width:auto;margin-top:5px;margin-left:5px;margin-right:5px;margin-bottom:5px;'>
+<h2 style='background-color:#7c7b7b;color:white;margin-left:5px;margin-top:5px;padding:5px;display:inline-block;'>Details</h2>
+
+<table style='width:100%'>
+<tr>
+<td>Employee ID : <span id='detailsPanel_EmployeeID'></span></td>
+<td>Name : <span id='detailsPanel_Name'></span></td>
+<td>Designation : <span id='detailsPanel_Designation'></span></td>
+</tr>
+<tr>
+<td>Date Of Birth : <span id='detailsPanel_DateOfBirth'></span></td>
+<td>Gender : <span id='detailsPanel_Gender'></span></td>
+<td>Is Indian : <span id='detailsPanel_IsIndian'></span></td>
+</tr>
+<tr>
+<td>Basic Salary : <span id='detailsPanel_BasicSalary'></span></td>
+<td>PAN Number : <span id='detailsPanel_PANNumber'></span></td>
+<td>Aadhar Number : <span id='detailsPanel_AadharNumber'></span></td>
+</tr>
+</table>
+</div>
+
+
+</div>
+<!-- Right Panel End -->
+
+</div> <!-- Container Ends Here -->
+<!-- Footer Starts Here -->
+<div class='footer'>
+<center>
+<h3>&copy MGCompanies 2025</h3>
+</center>
+</div> <!-- Footer Ends Here -->
+</div> <!-- Main Container ends Here -->
+</body>
+</html>
